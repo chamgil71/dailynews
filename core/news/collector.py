@@ -46,7 +46,7 @@ def _clean_summary(raw: str) -> str:
 # ── 캐시 ──────────────────────────────────────────────────────────────────────
 
 def _load_cache() -> set:
-    """전일 URL 캐시 로드 및 reports-data.json의 기존 URL 자동 로드 (캐시 미지속 완벽 해결)"""
+    """전일 URL 캐시와 최근 발행 목록에서 이미 다룬 기사 URL을 모은다."""
     urls = set()
     
     # 1. 기존 .cache/last_urls.json 로컬 캐시 로드
@@ -60,29 +60,44 @@ def _load_cache() -> set:
         except Exception as e:
             logger.warning(f"[캐시 로드 실패] {e}")
 
-    # 2. publish/reports-data.json에서 수집 이력 URL 자동 추출
-    # GitHub Actions 등 매번 초기화되는 가상 머신 환경에서도 Git Checkout된 JSON 데이터를 읽어 중복 수집 원천 방지
-    reports_data_file = os.path.join(PUBLISH_DIR, "reports-data.json")
-    if os.path.exists(reports_data_file):
+    # 2. 지난 며칠 동안 발행한 뉴스 목록(publish/news/YYYY-MM-DD.json)의 URL
+    # GitHub Actions는 매번 새 가상 머신이라 위 .cache 파일이 남지 않는다.
+    # 그래서 git에 커밋되어 남는 날짜별 발행 목록에서 이미 보낸 기사 링크를 읽어 다시 고르지 않게 한다.
+    # (예전에는 publish/reports-data.json을 읽었지만 그 파일은 만들어지지 않아 0건이었고,
+    #  그 결과 매일 목록의 약 3분의 1이 전날 이미 보낸 기사였다.)
+    urls.update(_load_recent_published_urls())
+    return urls
+
+
+RECENT_PUBLISHED_DAYS = 7
+
+
+def _load_recent_published_urls(days: int = RECENT_PUBLISHED_DAYS, today: str | None = None) -> set:
+    """오늘(KST) 이전 최근 `days`개 날짜의 publish/news/YYYY-MM-DD.json에서 기사 링크를 모은다.
+
+    오늘 날짜 파일은 제외한다 — 같은 날 다시 실행할 때 오늘 목록 전체가 걸러지지 않도록.
+    """
+    from core.shared.report_date import kst_today
+
+    today = today or kst_today()
+    news_dir = os.path.join(PUBLISH_DIR, "news")
+    urls: set = set()
+    if not os.path.isdir(news_dir):
+        return urls
+    dated = sorted(
+        f for f in os.listdir(news_dir)
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json", f) and f[:10] < today
+    )[-days:]
+    for name in dated:
         try:
-            with open(reports_data_file, "r", encoding="utf-8") as f:
-                reports = json.load(f)
-            
-            # 너무 오래된 기사까지 중복 필터링되는 것을 막기 위해 최근 3개 리포트(3일치)에서만 URL 추출
-            loaded_count = 0
-            for report in reports[:3]:
-                for item in report.get("news_en", []):
-                    if item.get("link"):
-                        urls.add(item["link"])
-                        loaded_count += 1
-                for item in report.get("news_ko", []):
-                    if item.get("link"):
-                        urls.add(item["link"])
-                        loaded_count += 1
-            logger.info(f"[reports-data.json] 최근 리포트에서 {loaded_count}개 기존 뉴스 URL 동적 캡처 완료")
+            with open(os.path.join(news_dir, name), "r", encoding="utf-8") as f:
+                data = json.load(f)
+            for item in data.get("news_en", []) + data.get("news_ko", []):
+                if item.get("link"):
+                    urls.add(item["link"].strip())
         except Exception as e:
-            logger.warning(f"[reports-data.json 로드 실패] {e}")
-            
+            logger.warning(f"[발행 이력 로드 실패] {name}: {e}")
+    logger.info(f"[발행 이력] 최근 {len(dated)}일 목록에서 이미 보낸 기사 URL {len(urls)}개 로드")
     return urls
 
 

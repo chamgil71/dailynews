@@ -93,4 +93,7 @@
   - `guess_source()` 신설: Google News는 제목 끝 " - 매체명", 그 밖에는 도메인 표로 매체명 추정 → `출처`(select/rich_text) 컬럼에 기록. 새 매체명은 Notion이 select 옵션을 자동 추가.
   - 4xx 응답은 재시도하지 않음(같은 요청 반복 방지), 5xx·429만 재시도.
 - **테스트·검증**: `tests/test_notion_news_sync.py` 3건 추가(출처 추정, 중복·깨진 링크 제외, 조회 실패 시 중단) 통과. 전체 `pytest`는 이 환경에 `markdown2`가 없어 `test_stock_v6.py`를 빼고 521건 통과. 실제 Notion API 호출은 하지 않음.
-- **다음 계획**: 기존 중복 행 정리(사용자 확인 후), `AI요약`·`발행일시` 채우기는 별도 검토.
+- **수집 단계 중복(근본 원인)**: `collector._load_cache()`가 전날 기사를 거르려고 `publish/reports-data.json`을 읽었지만 그 파일은 만들어지지 않고(목록도 빠져 있음), `.cache/last_urls.json`은 Actions에서 남지 않아 **며칠 간 거르는 기능이 사실상 꺼져 있었음**. 2026-03-10~12-17 발행 목록 276일치 37,478건 중 12,114건(32%)이 이전에 이미 보낸 기사였고, 대부분 바로 전날 기사. AI 분석(하루 40건)과 웹·이메일·텔레그램 목록에 같은 기사가 반복됨.
+  - `_load_recent_published_urls()` 신설: 오늘(KST) 이전 최근 7일의 `publish/news/YYYY-MM-DD.json` 링크를 읽어 이미 보낸 기사는 고르지 않음. 피드별 8건 상한은 거른 뒤에 적용되므로 그 자리를 새 기사가 채움.
+  - `tests/test_collector_recent_urls.py` 2건 추가. 전체 `pytest` 523건 통과.
+- **다음 계획**: 기존 노션 중복 행 정리(사용자 승인됨), `AI요약`·`발행일시` 채우기는 별도 검토.
