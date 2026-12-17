@@ -11,6 +11,7 @@ import os
 import time
 import requests
 from datetime import datetime
+from urllib.parse import urlparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 logger = logging.getLogger(__name__)
@@ -54,14 +55,110 @@ def _create_page_with_retry(headers: dict, payload: dict, max_retries: int = 3) 
                 retry_after = int(res.headers.get("Retry-After", 2))
                 logger.warning(f"[Notion] Rate Limit(429) 감지. {retry_after}초 대기 후 재시도 ({attempt + 1}/{max_retries})")
                 time.sleep(retry_after)
+            elif 400 <= res.status_code < 500:
+                # 400 등 요청 자체의 오류는 다시 보내도 같으므로 재시도하지 않음
+                return False, f"HTTP {res.status_code}: {res.text[:300]}"
             else:
-                # 400 등 일반적인 클라이언트/서버 오류의 경우도 일단 대기 후 재시도
+                # 5xx 서버 오류는 잠시 대기 후 재시도
                 time.sleep(1)
         except Exception as e:
             if attempt == max_retries - 1:
                 return False, str(e)
             time.sleep(1.5)
     return False, f"Max retries ({max_retries}) reached"
+
+# ── 출처(매체명) 추정 ─────────────────────────────────────────────────────────
+# RSS 결과(publish/news/*.json)에는 매체명이 없으므로 링크 도메인과 제목으로 추정한다.
+# Google News 기사는 제목 끝에 " - 매체명"이 붙어 오므로 그것을 우선 사용.
+_SOURCE_BY_DOMAIN = [
+    ("technologyreview.com", "MIT Technology Review"),
+    ("etnews.com", "전자신문"),
+    ("wired.com", "WIRED"),
+    ("arstechnica.com", "Ars Technica"),
+    ("bloter.net", "블로터"),
+    ("techcrunch.com", "TechCrunch"),
+    ("einfomax.co.kr", "연합인포맥스"),
+    ("theverge.com", "The Verge"),
+    ("stock.mk.co.kr", "매일경제 마켓"),
+    ("mk.co.kr", "매일경제"),
+    ("hankyung.com", "한국경제"),
+    ("sedaily.com", "서울경제"),
+    ("aiweekly.co", "AI Weekly"),
+    ("aitimes.com", "AI타임스"),
+    ("zdnet.com", "ZDNET"),
+    ("venturebeat.com", "VentureBeat"),
+    ("artificialintelligence-news.com", "AI News"),
+]
+
+
+def guess_source(title: str, link: str) -> str:
+    """기사 제목·링크로 매체명을 추정한다. 알 수 없으면 빈 문자열."""
+    title = title or ""
+    link = (link or "").lower()
+    try:
+        host = urlparse(link).hostname or ""
+    except ValueError:
+        host = ""
+    if host.endswith("news.google.com") and " - " in title:
+        name = title.rsplit(" - ", 1)[-1].strip()
+    else:
+        name = ""
+        for domain, label in _SOURCE_BY_DOMAIN:
+            if host == domain or host.endswith("." + domain):
+                name = label
+                break
+        if not name and host:
+            name = host[4:] if host.startswith("www.") else host
+    # Notion select 옵션 이름에는 쉼표를 쓸 수 없고 100자 제한이 있음
+    return name.replace(",", " ")[:100]
+
+
+def _query_existing_urls(headers: dict, database_id: str, col_url: str, links: list,
+                         url_is_url_type: bool) -> set:
+    """DB에 이미 들어 있는 링크를 찾아 집합으로 돌려준다 (중복 삽입 방지용).
+
+    Notion 복합 필터는 조건 100개까지라 50개씩 나눠 조회한다.
+    조회가 실패하면 예외를 던진다. 호출자는 이때 삽입을 멈춰야 한다
+    (확인 못 한 채 넣으면 다시 중복이 생기므로).
+    """
+    found = set()
+    url = f"https://api.notion.com/v1/databases/{database_id}/query"
+    key = "url" if url_is_url_type else "rich_text"
+    for i in range(0, len(links), 50):
+        chunk = links[i:i + 50]
+        body = {
+            "filter": {"or": [{"property": col_url, key: {"equals": l}} for l in chunk]},
+            "page_size": 100,
+        }
+        cursor = None
+        while True:
+            if cursor:
+                body["start_cursor"] = cursor
+            try:
+                res = requests.post(url, headers=headers, json=body, timeout=15)
+            except Exception as e:
+                logger.error(f"[Notion 뉴스] 기존 링크 조회 오류: {e}")
+                raise
+            if res.status_code == 429:
+                time.sleep(int(res.headers.get("Retry-After", 2)))
+                continue
+            if res.status_code != 200:
+                logger.error(f"[Notion 뉴스] 기존 링크 조회 실패 ({res.status_code}): {res.text}")
+                raise RuntimeError("existing-url query failed")
+            data = res.json()
+            for page in data.get("results", []):
+                prop = page.get("properties", {}).get(col_url, {})
+                if prop.get("type") == "url":
+                    v = prop.get("url")
+                else:
+                    v = "".join(t.get("plain_text", "") for t in prop.get("rich_text", []))
+                if v:
+                    found.add(v)
+            if not data.get("has_more"):
+                break
+            cursor = data.get("next_cursor")
+    return found
+
 
 def sync_news_to_notion(news_items: list, date_str: str = None) -> int:
     """
@@ -88,6 +185,7 @@ def sync_news_to_notion(news_items: list, date_str: str = None) -> int:
     col_category = "카테고리"
     col_date = "날짜"
     col_lang = "언어"
+    col_source = None
 
     if schema:
         # 1. Title 타입 컬럼 자동 매핑 (노션 DB의 기본 키 컬럼)
@@ -128,11 +226,47 @@ def sync_news_to_notion(news_items: list, date_str: str = None) -> int:
                 col_lang = name
                 break
 
+        # 6. Source (출처/매체) 컬럼 매핑 — 없으면 출처는 기록하지 않음
+        for name in ["출처", "Source", "source", "매체", "언론사"]:
+            if name in schema and schema[name].get("type") in ("select", "rich_text"):
+                col_source = name
+                break
+
     logger.info(f"[Notion 뉴스] 최종 컬럼 매핑 적용 완료: [제목: '{col_title}'], [링크: '{col_url}'], "
                 f"[카테고리: '{col_category}'], [날짜: '{col_date}'], [언어: '{col_lang}']")
 
     headers = _get_headers()
     payloads = []
+
+    # ── 중복 방지 ──
+    # RSS 피드는 며칠 지난 기사를 계속 내보내므로, 매일 같은 기사가 다시 들어오면
+    # 원문링크 기준으로 이미 DB에 있는 기사는 건너뛴다 (같은 날 목록 안의 중복도 제거).
+    url_is_url_type = (not schema) or schema.get(col_url, {}).get("type") == "url"
+    unique_items, seen = [], set()
+    for item in news_items:
+        link = (item.get("link") or "").strip()
+        if not link.lower().startswith(("http://", "https://")):
+            logger.warning(f"[Notion 뉴스] 링크가 올바르지 않아 건너뜀: {item.get('title', '')[:40]!r} → {link!r}")
+            continue
+        if link in seen:
+            continue
+        seen.add(link)
+        unique_items.append(item)
+
+    if schema:
+        try:
+            existing = _query_existing_urls(headers, NOTION_DB_NEWS, col_url, list(seen), url_is_url_type)
+        except Exception:
+            logger.error("[Notion 뉴스] 기존 링크를 확인하지 못해 중복이 생기지 않도록 이번 동기화를 중단합니다.")
+            return 0
+        before = len(unique_items)
+        unique_items = [it for it in unique_items if it.get("link", "").strip() not in existing]
+        logger.info(f"[Notion 뉴스] 중복 제외: {len(news_items)}건 중 이미 있는 {before - len(unique_items)}건, "
+                    f"목록 내 중복·잘못된 링크 {len(news_items) - before}건 → 신규 {len(unique_items)}건")
+    news_items = unique_items
+    if not news_items:
+        logger.info("[Notion 뉴스] 새로 넣을 기사가 없습니다.")
+        return 0
 
     # 각 기사별로 Notion 페이지 생성용 Payload 조립
     for item in news_items:
@@ -146,10 +280,10 @@ def sync_news_to_notion(news_items: list, date_str: str = None) -> int:
         # 2) 링크 컬럼 (스키마에 맞춰 url 혹은 rich_text로 분기)
         is_url_type = schema and schema.get(col_url, {}).get("type") == "url"
         if is_url_type or not schema:
-            properties[col_url] = {"url": item.get("link", "")}
+            properties[col_url] = {"url": item.get("link", "").strip()}
         else:
             properties[col_url] = {
-                "rich_text": [{"text": {"content": item.get("link", "")}}]
+                "rich_text": [{"text": {"content": item.get("link", "").strip()}}]
             }
             
         # 3) 카테고리 컬럼
@@ -180,6 +314,15 @@ def sync_news_to_notion(news_items: list, date_str: str = None) -> int:
             properties[col_lang] = {
                 "rich_text": [{"text": {"content": lang_val}}]
             }
+
+        # 6) 출처 컬럼 (스키마에 있을 때만)
+        if col_source:
+            src = guess_source(item.get("title", ""), item.get("link", ""))
+            if src:
+                if schema[col_source].get("type") == "select":
+                    properties[col_source] = {"select": {"name": src}}
+                else:
+                    properties[col_source] = {"rich_text": [{"text": {"content": src}}]}
 
         payload = {
             "parent": {"database_id": NOTION_DB_NEWS},
