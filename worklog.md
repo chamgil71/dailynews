@@ -85,3 +85,15 @@
 - **오늘 반영(main)**: 옵시디언 자동 등록+9주 백필(`160d623c`) / post_cardnews 모듈 분리+Actions Node 24(`05d34a30`) / 서브페이지 테마 버튼→SPA 패널(`3e281f2d`) / 브랜치 29개 정리+8/26 주식 리포트 복구(`9fc3c18c`) / Vercel 구독 API 500 수정(`218b9396`) / 레거시 Secret 정리(`e243ac8f`) / 머리말 파싱 통합(`0e183758`).
 - **세션 종료 점검**: 스펙 변경 없음(docs/spec.md 미수정) · `PYTHONUTF8=1 pytest tests/` 372 passed · 오늘 변경 파일 자격증명 패턴 스캔 CLEAN · worklog/CLAUDE.md 갱신.
 - **다음 세션**: 10/4(일) 주간 주식 1회·`(주간)` 제목·옵시디언 첫 자동 등록(push 권한) 확인, 10/5(월) stock_send 미실행 확인. 보류: Threads 토큰, AdSense·Twitter. 토큰 만료 12/29(OBSI_PUSH_TOKEN)·2027-01-01(REPO_SYNC_TOKEN→obsi MY_GITHUB_TOKEN).
+
+## 2026-12-17 — Notion 뉴스 DB 중복 방지 + 출처 채우기
+- **원인 확인**: `sync_news_to_notion()`이 매일 그날 목록(약 150건)을 확인 없이 모두 새 페이지로 넣음. RSS 피드가 지난 기사를 계속 내보내므로 같은 원문링크가 수백 번 쌓임(DB 2.9만 행 중 약 1만 행이 중복). `출처` 컬럼은 코드가 전혀 채우지 않았고, `publish/news/*.json`에도 매체명이 없음.
+- **변경**(`core/shared/notion.py`):
+  - 넣기 전에 DB를 원문링크로 조회(50개씩 `or` 필터)해 이미 있는 기사는 건너뜀. 같은 날 목록 안의 중복과 `http(s)`가 아닌 깨진 링크도 제외. 조회가 실패하면 중복을 막기 위해 그날 동기화를 중단.
+  - `guess_source()` 신설: Google News는 제목 끝 " - 매체명", 그 밖에는 도메인 표로 매체명 추정 → `출처`(select/rich_text) 컬럼에 기록. 새 매체명은 Notion이 select 옵션을 자동 추가.
+  - 4xx 응답은 재시도하지 않음(같은 요청 반복 방지), 5xx·429만 재시도.
+- **테스트·검증**: `tests/test_notion_news_sync.py` 3건 추가(출처 추정, 중복·깨진 링크 제외, 조회 실패 시 중단) 통과. 전체 `pytest`는 이 환경에 `markdown2`가 없어 `test_stock_v6.py`를 빼고 521건 통과. 실제 Notion API 호출은 하지 않음.
+- **수집 단계 중복(근본 원인)**: `collector._load_cache()`가 전날 기사를 거르려고 `publish/reports-data.json`을 읽었지만 그 파일은 만들어지지 않고(목록도 빠져 있음), `.cache/last_urls.json`은 Actions에서 남지 않아 **며칠 간 거르는 기능이 사실상 꺼져 있었음**. 2026-03-10~12-17 발행 목록 276일치 37,478건 중 12,114건(32%)이 이전에 이미 보낸 기사였고, 대부분 바로 전날 기사. AI 분석(하루 40건)과 웹·이메일·텔레그램 목록에 같은 기사가 반복됨.
+  - `_load_recent_published_urls()` 신설: 오늘(KST) 이전 최근 7일의 `publish/news/YYYY-MM-DD.json` 링크를 읽어 이미 보낸 기사는 고르지 않음. 피드별 8건 상한은 거른 뒤에 적용되므로 그 자리를 새 기사가 채움.
+  - `tests/test_collector_recent_urls.py` 2건 추가. 전체 `pytest` 523건 통과.
+- **다음 계획**: 기존 노션 중복 행 정리(사용자 승인됨), `AI요약`·`발행일시` 채우기는 별도 검토.
