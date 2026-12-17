@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI가 매일 자동으로 수집·분석하는 글로벌 뉴스 브리핑">
+  <title>2026년 12월 17일 — AI News Brief</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+  :root {
+    --ink:#1a1612; --ink-soft:#4a4036; --ink-mute:#8a7e6f;
+    --paper:#f4ede0; --paper-2:#ece2cf;
+    --rule:#2b231a; --rule-soft:#c8bda7; --accent:#8b2a1f;
+  }
+  *,*::before,*::after { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); line-height:1.65;
+    font-family:'Noto Serif KR','Source Serif Pro',Georgia,serif; }
+
+  .wrap { max-width:980px; margin:0 auto; padding:32px 32px 56px; }
+
+  .masthead { border-top:6px solid var(--rule); border-bottom:1px solid var(--rule);
+    padding:14px 0 12px; margin-bottom:22px; }
+  .mh-top { display:flex; justify-content:space-between; align-items:baseline;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em;
+    color:var(--ink-soft); text-transform:uppercase;
+    border-bottom:1px solid var(--rule-soft); padding-bottom:8px; margin-bottom:14px; }
+  .mh-title { font-weight:900; font-size:72px; letter-spacing:-.04em;
+    line-height:.92; text-align:center; margin:6px 0 2px; font-style:italic; }
+  .mh-title em { color:var(--accent); }
+  .mh-tag { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.3em;
+    text-align:center; color:var(--ink-soft); text-transform:uppercase;
+    padding-top:6px; border-top:1px solid var(--rule-soft); margin-top:10px; }
+  /* ── Site Header (모든 페이지 공통 상단 바) ── */
+  .site-header {
+    background:#2b231a; color:#ece2cf;
+    padding:0 24px; display:flex; align-items:center; height:58px;
+    position:sticky; top:0; z-index:200;
+    box-shadow:0 2px 6px rgba(0,0,0,.35);
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .site-header .logo {
+    font-size:.95rem; font-weight:700; color:#ece2cf;
+    text-decoration:none; margin-right:24px; white-space:nowrap; cursor:pointer;
+    letter-spacing:.02em;
+  }
+  .site-header .logo span { color:var(--accent); }
+  .header-nav { display:flex; align-items:center; height:100%; flex:1; gap:2px; }
+  .hnav-tab {
+    display:flex; align-items:center; gap:7px; height:100%;
+    padding:0 14px; color:rgba(236,226,207,.6);
+    text-decoration:none; font-size:.8rem; font-weight:500;
+    font-family:'IBM Plex Mono',monospace; letter-spacing:.02em;
+    border-bottom:3px solid transparent;
+    transition:color .15s, border-color .15s, background .15s; white-space:nowrap;
+  }
+  .hnav-tab:hover { color:rgba(236,226,207,.9); }
+  .hnav-tab.active { color:#ece2cf; font-weight:700; }
+  .hnav-tab[data-section="news"].active     { border-bottom-color:#60a5fa; background:rgba(96,165,250,.1); }
+  .hnav-tab[data-section="ai-issue"].active { border-bottom-color:#a78bfa; background:rgba(167,139,250,.1); }
+  .hnav-tab[data-section="stock"].active    { border-bottom-color:#4ade80; background:rgba(74,222,128,.1); }
+  .hnav-tab[data-section="archive"].active  { border-bottom-color:#60a5fa; background:rgba(96,165,250,.1); }
+  .tab-label { pointer-events:none; }
+  .site-header .hdr-actions { display:flex; align-items:center; gap:6px; margin-left:auto; }
+  .btn-hdr {
+    background:none; border:none; color:rgba(236,226,207,.65);
+    cursor:pointer; padding:6px; border-radius:5px;
+    display:inline-flex; align-items:center; justify-content:center;
+    text-decoration:none; transition:color .15s, background .15s;
+  }
+  .btn-hdr:hover { color:#ece2cf; background:rgba(255,255,255,.1); }
+  @media (max-width:600px) {
+    .site-header { padding:0 12px; }
+    .site-header .logo { font-size:.85rem; margin-right:8px; }
+    .tab-label { display:none; }
+    .hnav-tab { padding:0 10px; gap:0; }
+  }
+
+  .brief { display:grid; grid-template-columns:200px 1fr 160px; gap:24px;
+    border-bottom:1px solid var(--rule); padding:18px 0 22px; margin-bottom:28px; }
+  .brief-stats { font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft); }
+  .brief-stats .lbl { color:var(--ink); font-weight:700; display:block;
+    margin-bottom:8px; letter-spacing:.08em; }
+  .brief-stat { display:flex; gap:14px; align-items:baseline; margin-top:10px; }
+  .brief-stat .num { font-family:'Noto Serif KR',serif; font-size:24px;
+    font-weight:700; font-style:italic; }
+  .brief-stat .lab { font-size:10px; letter-spacing:.15em;
+    color:var(--ink-mute); text-transform:uppercase; }
+  /* AI이슈 전용 통계 (작게) */
+  .brief-stats-sm { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); }
+  .brief-stats-sm .lbl { color:var(--ink); font-weight:700; display:block;
+    margin-bottom:6px; letter-spacing:.08em; font-size:10px; }
+  .brief-stat-sm { display:flex; gap:8px; align-items:baseline; margin-top:6px; }
+  .brief-stat-sm .num-sm { font-size:14px; font-weight:700;
+    font-family:'IBM Plex Mono',monospace; }
+  .brief-stat-sm .lab { font-size:9px; letter-spacing:.12em;
+    color:var(--ink-mute); text-transform:uppercase; }
+  .kicker { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--accent); margin-bottom:8px;
+    border-left:3px solid var(--accent); padding-left:12px; }
+  .lede { font-size:20px; line-height:1.4; font-weight:500; text-wrap:balance; }
+  .byline { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-mute);
+    text-align:right; line-height:1.7; border-left:1px solid var(--rule-soft); padding-left:14px; }
+
+  .prose { font-size:16px; line-height:1.8; }
+  .prose h1 { display:none; }
+  .prose h2 { font-family:'Noto Serif KR',serif; font-size:22px; font-weight:800;
+    letter-spacing:-.015em; margin:36px 0 14px; padding-bottom:6px;
+    border-bottom:2px solid var(--rule); }
+  .prose h3 { font-size:17px; font-weight:700; margin:24px 0 8px; }
+  .prose p { margin:0 0 14px; }
+  .prose a { color:var(--accent); text-decoration:none;
+    border-bottom:1px solid var(--rule-soft); }
+  .prose a:hover { border-bottom-color:var(--accent); }
+  .prose strong { color:var(--ink); font-weight:700; }
+  .prose ul { padding-left:0; list-style:none; columns:2; column-gap:32px;
+    column-rule:1px solid var(--rule-soft); margin:0 0 18px; }
+  .prose ul li { break-inside:avoid; padding:8px 0 8px 20px; position:relative;
+    border-bottom:1px dotted var(--rule-soft); font-size:14px; line-height:1.55; }
+  .prose ul li::before { content:'§'; position:absolute; left:0; top:8px;
+    color:var(--accent); font-weight:700; font-family:serif; }
+  .prose ol { padding-left:1.4em; margin:0 0 18px; }
+  .prose ol li { margin-bottom:6px; }
+  .prose blockquote { font-family:'IBM Plex Mono',monospace; font-size:12px;
+    border-left:3px solid var(--accent); padding:8px 16px; margin:14px 0;
+    background:rgba(139,42,31,.04); color:var(--ink-soft); }
+  .prose blockquote p { margin:0; }
+  .prose hr { border:none; border-top:3px double var(--rule); margin:32px 0; }
+  .prose code { font-family:'IBM Plex Mono',monospace; background:var(--paper-2);
+    padding:2px 6px; border-radius:3px; font-size:.85em; }
+  .prose pre { font-family:'IBM Plex Mono',monospace; background:var(--paper-2);
+    padding:12px 14px; border-radius:4px; overflow-x:auto;
+    white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere; }
+  .prose pre code { background:none; padding:0; }
+
+  /* 뉴스 목록 접기/펼치기 */
+  .news-list-section { margin-top:32px; border-top:3px double var(--rule); padding-top:20px; }
+  .news-list-section h2 { font-family:'IBM Plex Mono',monospace; font-size:13px;
+    letter-spacing:.15em; text-transform:uppercase; color:var(--ink-soft);
+    margin:0 0 12px; }
+  .news-list-section details { border:1px solid var(--rule-soft); margin-bottom:10px; }
+  .news-list-section summary { padding:10px 14px; cursor:pointer; font-weight:600;
+    font-size:.9rem; color:var(--ink); background:var(--paper-2);
+    list-style:none; display:flex; justify-content:space-between; }
+  .news-list-section summary::-webkit-details-marker { display:none; }
+  .news-list-section summary::after { content:"▼"; font-size:.7rem; color:var(--ink-mute); }
+  .news-list-section details[open] summary::after { content:"▲"; }
+  .news-items { list-style:none; padding:6px 0; margin:0; }
+  .news-items li { padding:6px 14px; border-bottom:1px solid var(--rule-soft);
+    font-size:.84rem; line-height:1.5; margin:0; }
+  .news-items li:last-child { border-bottom:none; }
+  .news-label { display:inline-block; font-family:'IBM Plex Mono',monospace;
+    font-size:.7rem; background:var(--paper-2); color:var(--ink-mute);
+    padding:1px 6px; border-radius:3px; margin-right:6px; }
+
+  /* 아카이브 */
+  .arch h1 { font-size:32px; font-weight:900; margin:18px 0 6px; }
+  .arch p.count { font-family:'IBM Plex Mono',monospace; font-size:12px;
+    color:var(--ink-mute); letter-spacing:.1em; text-transform:uppercase; margin:0 0 24px; }
+  .arch ul { list-style:none; padding:0; margin:0;
+    columns:2; column-gap:32px; column-rule:1px solid var(--rule-soft); }
+  .arch li { break-inside:avoid; padding:14px 0; border-bottom:1px solid var(--rule-soft); }
+  .arch a { color:var(--ink); text-decoration:none; font-weight:600; font-size:16px; }
+  .arch a:hover { color:var(--accent); }
+  .arch .d { font-family:'IBM Plex Mono',monospace; font-size:11px;
+    color:var(--ink-mute); margin-top:3px; letter-spacing:.04em; }
+
+  .foot { border-top:6px solid var(--rule); margin-top:32px; padding-top:14px;
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink-mute);
+    letter-spacing:.12em; text-transform:uppercase; flex-wrap:wrap; gap:8px; }
+
+  @media (max-width:720px) {
+    .mh-title { font-size:48px; }
+    .brief { grid-template-columns:1fr; gap:18px; }
+    .brief-stats, .byline { border-left:none; padding-left:0; }
+    .prose ul, .arch ul { columns:1; }
+  }
+</style>
+  <style>:root{--accent:#2563eb;}</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="../index.html">AI <span>News</span> Brief</a>
+    <nav class="header-nav">
+      <a class="hnav-tab active" href="../index.html" data-section="news"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" style="flex-shrink:0"><path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2zm15 2h-4v3h4V4zm0 4h-4v3h4V8zm0 4h-4v2h3a1 1 0 0 0 1-1v-1zm-5 2v-2H6v2h4zm-5 0v-2H1v1a1 1 0 0 0 1 1h3zm-4-4h4V8H1v4zm0-5h4V4H1v3zm5-3v3h4V4H6zm4 4H6v3h4V8z"/></svg><span class="tab-label"> 뉴스 브리핑</span></a><a class="hnav-tab" href="../ai-issue/" data-section="ai-issue"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" style="flex-shrink:0"><path d="M5 0a.5.5 0 0 1 .5.5V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2A2.5 2.5 0 0 1 14 4.5h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14A2.5 2.5 0 0 1 11.5 12V14H11v1.5a.5.5 0 0 1-1 0V14H9v1.5a.5.5 0 0 1-1 0V14H7v1.5a.5.5 0 0 1-1 0V14H5.5A2.5 2.5 0 0 1 3 11.5H1.5a.5.5 0 0 1 0-1H3v-1H1.5a.5.5 0 0 1 0-1H3v-1H1.5a.5.5 0 0 1 0-1H3A2.5 2.5 0 0 1 5.5 4V2H5V.5A.5.5 0 0 1 5 0zm-.5 4.5v7A1.5 1.5 0 0 0 6 13h4a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 10 3H6A1.5 1.5 0 0 0 4.5 4.5zM6 5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1 0-1zm0 2h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1 0-1zm0 2h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1 0-1z"/></svg><span class="tab-label"> AI이슈</span></a><a class="hnav-tab" href="../stock/" data-section="stock"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" style="flex-shrink:0"><path fill-rule="evenodd" d="M0 0h1v15h15v1H0V0zm10 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V4.9l-3.613 4.417a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61L13.445 4H10.5a.5.5 0 0 1-.5-.5z"/></svg><span class="tab-label"> 주식 시황</span></a><a class="hnav-tab" href="../archive.html" data-section="archive"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" style="flex-shrink:0"><path d="M0 2a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1v7.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 1 12.5V5a1 1 0 0 1-1-1V2zm2 3v7.5A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5V5H2zm13-3H1v2h14V2zM5 7.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5z"/></svg><span class="tab-label"> 아카이브</span></a>
+    </nav>
+    <div class="hdr-actions">
+      <a href="../about.html" class="btn-hdr" title="사이트 소개"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg></a>
+      <a href="/subscribe" class="btn-hdr" title="뉴스레터 구독"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.758 2.855L15 11.114v-5.73zm-.034 6.878L9.271 8.82 8 9.583 6.728 8.82l-5.694 3.44A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.739zM1 11.114l4.758-2.876L1 5.383v5.73z"/></svg></a>
+      <a href="https://github.com/chamgil71/dailynews" target="_blank" class="btn-hdr" title="GitHub"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a href="../index.html#theme-news" class="btn-hdr" title="테마 설정"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 1.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zM8 4a4 4 0 1 0 0 8A4 4 0 0 0 8 4zm0 1.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg></a>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="masthead">
+      <div class="mh-top">
+        <span>AI NEWS</span>
+        <span>2026년 12월 17일</span>
+        <span>KST 08:00</span>
+      </div>
+      <a href="../index.html" style="text-decoration:none;color:inherit">
+        <h1 class="mh-title">AI News <em>Brief</em></h1>
+      </a>
+      <div class="mh-tag">RSS · AI 분석 · 매일 아침 한 부</div>
+    </div>
+
+    
+    <div class="brief">
+      <div class="brief-stats">
+        <span class="lbl">오늘의 통계</span>
+        <div class="brief-stat"><span class="num">149</span><span class="lab">건 수집</span></div>
+        <div class="brief-stat"><span class="num">40</span><span class="lab">AI 분석</span></div>
+        <div class="brief-stat"><span class="num">70</span><span class="lab">국내</span></div>
+        <div style="margin-top:12px"><div style="font-size:10px;font-weight:700;color:var(--ink);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px">카테고리 분포</div><div style="margin-bottom:6px"><span style="font-family:IBM Plex Mono,monospace;font-size:10px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.08em;display:inline-block;width:80px">기술</span><span style="display:inline-block;background:var(--accent);height:8px;width:42%;max-width:120px;vertical-align:middle;border-radius:1px"></span><span style="font-size:10px;color:var(--ink-mute);margin-left:6px">39건</span></div><div style="margin-bottom:6px"><span style="font-family:IBM Plex Mono,monospace;font-size:10px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.08em;display:inline-block;width:80px">AI·ML</span><span style="display:inline-block;background:var(--accent);height:8px;width:35%;max-width:120px;vertical-align:middle;border-radius:1px"></span><span style="font-size:10px;color:var(--ink-mute);margin-left:6px">32건</span></div><div style="margin-bottom:6px"><span style="font-family:IBM Plex Mono,monospace;font-size:10px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.08em;display:inline-block;width:80px">경제</span><span style="display:inline-block;background:var(--accent);height:8px;width:16%;max-width:120px;vertical-align:middle;border-radius:1px"></span><span style="font-size:10px;color:var(--ink-mute);margin-left:6px">15건</span></div><div style="margin-bottom:6px"><span style="font-family:IBM Plex Mono,monospace;font-size:10px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.08em;display:inline-block;width:80px">스타트업</span><span style="display:inline-block;background:var(--accent);height:8px;width:3%;max-width:120px;vertical-align:middle;border-radius:1px"></span><span style="font-size:10px;color:var(--ink-mute);margin-left:6px">3건</span></div><div style="margin-bottom:6px"><span style="font-family:IBM Plex Mono,monospace;font-size:10px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.08em;display:inline-block;width:80px">보안</span><span style="display:inline-block;background:var(--accent);height:8px;width:2%;max-width:120px;vertical-align:middle;border-radius:1px"></span><span style="font-size:10px;color:var(--ink-mute);margin-left:6px">2건</span></div><div style="margin-bottom:6px"><span style="font-family:IBM Plex Mono,monospace;font-size:10px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.08em;display:inline-block;width:80px">국내경제</span><span style="display:inline-block;background:var(--accent);height:8px;width:1%;max-width:120px;vertical-align:middle;border-radius:1px"></span><span style="font-size:10px;color:var(--ink-mute);margin-left:6px">1건</span></div></div>
+      </div>
+      <div>
+        <div class="kicker">에디터 노트 · TODAY'S LEDE</div>
+        <p class="lede">AI가 매일 아침 수십 개 언론사의 헤드라인을 한 면에 정리합니다.
+        오늘 분석된 40건의 기사 핵심을 아래에서 읽어보세요.</p>
+      </div>
+      <div class="byline">
+        AI Editor<br>Gemini 2.0 Flash<br>─<br>2026-12-17
+      </div>
+    </div>
+    
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px">
+          <div>
+            <div class="kicker">🌐 글로벌 핵심이슈</div>
+            
+        <div style="border-top:1px solid var(--rule-soft);padding:14px 0">
+          <div style="font-family:IBM Plex Mono,monospace;font-size:10px;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px">■ 주요 이슈 1</div>
+          <h3 style="font-size:16px;font-weight:800;margin:0 0 8px;line-height:1.35">구글, 사이버 보안 전용 AI 모델 '제미나이 타이타늄' 출시</h3>
+          <p style="font-size:13px;line-height:1.7;margin:0;color:var(--ink-soft)">구글이 최초의 전용 프론티어 사이버 보안 AI 모델인 '제미나이 타이타늄(Gemini Titanium)'을 공개했습니다. 이 모델은 출시 직후 48시간 만에 100개가 넘는 치명적인 취약점을 발견하며 뛰어난 성능을 입증했습니다.</p>
+          <a href="https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/" style="color:var(--accent);font-size:10px;font-family:IBM Plex Mono,monospace;text-decoration:none;display:block;margin-top:4px">↗ Google launches Titanium, its first dedicated fron…</a><a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxPSGFKV0ZYTFFrbzFjWHFHSEExbTRncVpQaHFpTU53d2pwQ0ZYRlpoczE5X3k3Z0hldV9hOVgwd3JnSXkzU3g5MXNZYUVzTVBHVUxieVRRb1FxMTlvTl9femNIUkd6VUtJRElBOXByRlVONTVJdmRIb1doaGlBSW1aNFNfQjdkMlQzdHFEYnhMY0pNaXJMNVUwOW81M0pPUmNzVVVjWTRDUGN1Xzdqbm9DM1dwdGhDZnNiRE5leWpIRXJxN0M5YUZ2b1dNbU0yX0JjbE9EUlc5VHljUnF2c25mcFJtXzI?oc=5" style="color:var(--accent);font-size:10px;font-family:IBM Plex Mono,monospace;text-decoration:none;display:block;margin-top:4px">↗ Google unveils Gemini Titanium, a cybersecurity AI…</a>
+        </div>
+        <div style="border-top:1px solid var(--rule-soft);padding:14px 0">
+          <div style="font-family:IBM Plex Mono,monospace;font-size:10px;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px">■ 주요 이슈 2</div>
+          <h3 style="font-size:16px;font-weight:800;margin:0 0 8px;line-height:1.35">구글, 학교 내 AI 검색 정책 철회로 10억 달러 규모 FTC 합의</h3>
+          <p style="font-size:13px;line-height:1.7;margin:0;color:var(--ink-soft)">구글이 학교 환경에서 AI 검색 및 요약 기능을 강제하려던 정책을 철회하며 미국 연방거래위원회(FTC)와 10억 달러 규모의 합의를 체결했습니다. 학부모와 교육계의 반발을 수용하여 학생들이 AI 기능을 선택적으로 거부할 수 있도록 조치했습니다.</p>
+          <a href="https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/" style="color:var(--accent);font-size:10px;font-family:IBM Plex Mono,monospace;text-decoration:none;display:block;margin-top:4px">↗ Google’s hard stance on AI search in schools just …</a><a href="https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc" style="color:var(--accent);font-size:10px;font-family:IBM Plex Mono,monospace;text-decoration:none;display:block;margin-top:4px">↗ Google scraps plan to force schools to allow AI su…</a>
+        </div>
+        <div style="border-top:1px solid var(--rule-soft);padding:14px 0">
+          <div style="font-family:IBM Plex Mono,monospace;font-size:10px;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px">□ 일반 이슈 3</div>
+          <h3 style="font-size:16px;font-weight:800;margin:0 0 8px;line-height:1.35">클라우드플레어 보고서: 2026년 봇 트래픽 94% 급증</h3>
+          <p style="font-size:13px;line-height:1.7;margin:0;color:var(--ink-soft)">클라우드플레어의 최신 데이터에 따르면 2026년 인터넷상의 봇 트래픽이 전년 대비 94% 증가하며 인간의 트래픽을 압도했습니다. AI 학습용 크롤러와 에이전트의 급격한 확산이 주요 원인으로 분석됩니다.</p>
+          <a href="https://www.zdnet.com/innovation/cloudflare-2026-report-bot-traffic-agents-chatgpt-claude/" style="color:var(--accent);font-size:10px;font-family:IBM Plex Mono,monospace;text-decoration:none;display:block;margin-top:4px">↗ Bot traffic grew 94% in 2026, says Cloudflare</a><a href="https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirm-it/" style="color:var(--accent);font-size:10px;font-family:IBM Plex Mono,monospace;text-decoration:none;display:block;margin-top:4px">↗ Bots have taken over the internet. The data confir…</a>
+        </div>
+          </div>
+          <div>
+            <div class="kicker">🇰🇷 국내 핵심이슈</div>
+            
+        <div style="border-top:1px solid var(--rule-soft);padding:14px 0">
+          <div style="font-family:IBM Plex Mono,monospace;font-size:10px;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px">■ 주요 이슈 1</div>
+          <h3 style="font-size:16px;font-weight:800;margin:0 0 8px;line-height:1.35">삼성전자, 미국 텍사스주 반도체 공장 추가 건설 및 180조원 대규모 투자 확대</h3>
+          <p style="font-size:13px;line-height:1.7;margin:0;color:var(--ink-soft)">삼성전자가 미국 텍사스주에서 반도체 제조 공장 3곳을 추가로 건설하고, 총 투자 규모를 약 180조원(1330억 달러)으로 대폭 확대하기로 했다. 이는 글로벌 반도체 공급망 재편에 대응하고 현지 생산 능력을 강화하기 위한 전략적 행보로 풀이된다.</p>
+          <a href="https://www.etnews.com/20261217000019" style="color:var(--accent);font-size:10px;font-family:IBM Plex Mono,monospace;text-decoration:none;display:block;margin-top:4px">↗ 삼성전자, 텍사스 공장 3곳 추가 건설…투자 181조원으로 확대</a>
+        </div>
+        <div style="border-top:1px solid var(--rule-soft);padding:14px 0">
+          <div style="font-family:IBM Plex Mono,monospace;font-size:10px;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px">■ 주요 이슈 2</div>
+          <h3 style="font-size:16px;font-weight:800;margin:0 0 8px;line-height:1.35">구글, 사이버보안 특화 AI '제미나이 티타늄' 공개 및 맥용 '컴퓨터 유즈' 무료 제공</h3>
+          <p style="font-size:13px;line-height:1.7;margin:0;color:var(--ink-soft)">구글이 소프트웨어 취약점 발굴과 보안 패치를 자동 수행하는 사이버보안 특화 AI '제미나이 티타늄'을 공개하며 높은 성능을 입증했다. 이와 함께 맥용 제미나이의 '컴퓨터 유즈' 기능을 한국 등에서 무료로 제공하며 AI 에이전트 시장 경쟁을 가속화하고 있다.</p>
+          <a href="https://www.etnews.com/20261217000014" style="color:var(--accent);font-size:10px;font-family:IBM Plex Mono,monospace;text-decoration:none;display:block;margin-top:4px">↗ 구글, 보안 특화 AI '제미나이 티타늄' 공개…벤치마크 8개 부문 1위</a><a href="https://www.aitimes.com/news/articleView.html?idxno=218505" style="color:var(--accent);font-size:10px;font-family:IBM Plex Mono,monospace;text-decoration:none;display:block;margin-top:4px">↗ 구글, 맥용 제미나이 '컴퓨터 유즈' 무료 제공...한국도 포함</a>
+        </div>
+        <div style="border-top:1px solid var(--rule-soft);padding:14px 0">
+          <div style="font-family:IBM Plex Mono,monospace;font-size:10px;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px">□ 일반 이슈 3</div>
+          <h3 style="font-size:16px;font-weight:800;margin:0 0 8px;line-height:1.35">한국은행 세종 이전설에 노조 및 신현송 총재 등 반발 "경제·금융 중심지에 있어야"</h3>
+          <p style="font-size:13px;line-height:1.7;margin:0;color:var(--ink-soft)">한국은행 본점의 세종시 이전 추진설에 대해 신현송 총재와 노조 등이 일제히 반대 입장을 표명했다. 한은 본점은 국가 경제 및 금융 중심지에 위치해야 대외신인도와 정책 효율성을 유지할 수 있다는 지적이다.</p>
+          <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DX01OQzF2UGpCXzU3QkRmcUl3NVcxMnhWZDhOVDY0aVJDNzdrU0U1NFRNLVExM3J5RmY4Z19DYU5yUmh5dEFKb2FBZU1QeE9sUjN6X0Y3bUNhV1XSAWBBVV95cUxNTjZNQTVWRkFNNGdLaW50bWRuQzBoWHFDWEg1RHNIRC1QV1ZDMXYtRjJyOU53ZHRZLXYtVjAzbGY5NkJZMWM4ejJCTFpTbUwyVzFQNm9XTmJUM3ZpM2xIaVc?oc=5" style="color:var(--accent);font-size:10px;font-family:IBM Plex Mono,monospace;text-decoration:none;display:block;margin-top:4px">↗ [속보] 한은 총재 "한은 본점, 경제·금융 중심지에 있어야"</a>
+        </div>
+          </div>
+        </div>
+    
+  <div class="card news-list-section">
+    <h2>📋 수집 기사 전체 목록</h2>
+    <details>
+  <summary>🌐 영어 뉴스 (77건)</summary>
+  <ul class="news-items"><li><span class="news-label">글로벌 기술</span><a href="https://arstechnica.com/gadgets/2026/12/lg-tv-firmware-suggests-performance-tuned-for-reviews-site-not-real-life-content/" target="_blank" rel="noopener">LG TV firmware suggests performance tuned for reviews site, not real-life content</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war/" target="_blank" rel="noopener">Russia lured foreigners to fight in Ukraine using Silicon Valley's AI tools</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/" target="_blank" rel="noopener">Google’s hard stance on AI search in schools just cost it $1 billion</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://arstechnica.com/tech-policy/2026/12/china-says-donald-trump-and-xi-jinping-agreed-to-cooperate-on-chips/" target="_blank" rel="noopener">China says Donald Trump and Xi Jinping agreed to "cooperate" on chips</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://arstechnica.com/space/2026/12/everyones-pivoting-to-military-space-except-this-deep-space-startup/" target="_blank" rel="noopener">Everyone's pivoting to military space—except this deep space startup</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://arstechnica.com/tech-policy/2026/12/his-lawyer-is-chatgpt-when-can-he-show-it-confidential-evidence/" target="_blank" rel="noopener">ChatGPT helped a man fight Airbnb. But his use of AI could cost him.</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://arstechnica.com/health/2026/12/fda-approves-unproven-blood-test-for-multiple-cancers-experts-wary/" target="_blank" rel="noopener">FDA approves unproven blood test for multiple cancers; experts wary</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://arstechnica.com/health/2026/12/texas-lawmakers-beg-trump-for-operation-warp-speed-approach-to-screwworm-surge/" target="_blank" rel="noopener">Texas lawmakers beg Trump for "Operation Warp Speed approach" to screwworm surge</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/" target="_blank" rel="noopener">The Download: The internet’s bot takeover and introducing AI @ Work</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/" target="_blank" rel="noopener">Bots have taken over the internet. The data confirms it</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/" target="_blank" rel="noopener">Modernizing enterprise infrastructure for AI</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era/" target="_blank" rel="noopener">Making data security an advantage in the AI era</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.technologyreview.com/2026/12/16/1153290/introducing-ai-work/" target="_blank" rel="noopener">Introducing AI @ Work</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.technologyreview.com/2026/12/15/1152991/the-download-robots-learn-to-move-ai-clones/" target="_blank" rel="noopener">The Download: Teaching robots to move and the AI clone economy</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move/" target="_blank" rel="noopener">AI taught robots to think. Now they need to learn to move.</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy/" target="_blank" rel="noopener">We might be easier to clone than we think</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://techcrunch.com/2026/12/16/fintech-vc-ribbit-capital-eyes-1-5b-across-three-new-funds/" target="_blank" rel="noopener">Fintech VC Ribbit Capital eyes $1.5B across three new funds</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://techcrunch.com/2026/12/16/tesla-kicks-off-regulatory-push-to-bring-robotaxi-service-to-california/" target="_blank" rel="noopener">Tesla kicks off regulatory push to bring robotaxi service to California</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/" target="_blank" rel="noopener">Google launches Titanium, its first dedicated frontier cyber model</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://techcrunch.com/2026/12/16/moonshots-money-and-the-minds-behind-silicon-valleys-biggest-bets-strictlyvc-at-google-x/" target="_blank" rel="noopener">Moonshots, money, and the minds behind Silicon Valley’s biggest bets: StrictlyVC at Google X</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/" target="_blank" rel="noopener">State AGs say they don’t need new laws to rein in frontier AI</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://techcrunch.com/2026/12/16/uc-berkeley-professor-launches-platform-to-help-academics-protect-and-publish-their-work-in-the-ai-age/" target="_blank" rel="noopener">UC Berkeley professor launches platform to help academics protect and publish their work in the AI age</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/" target="_blank" rel="noopener">The unfolding Jensen Huang scandal: a timeline</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/" target="_blank" rel="noopener">Muse arrives on Meta AI glasses in the US</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.zdnet.com/health/ask-strava-beta-chat-data-insights/" target="_blank" rel="noopener">Strava’s new chatbot will discuss your fitness data with you</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.zdnet.com/tech/herizon-linux-distro-ai-assistant-local/" target="_blank" rel="noopener">Want to run lightweight local AI? This Linux distro requires no GPU</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.zdnet.com/tech/gmail-end-support-outside-mailboxes/" target="_blank" rel="noopener">Gmail won’t let you “Send as” another email address anymore – but there’s a workaround</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.zdnet.com/innovation/google-gemini-titanium-model-cybersecurity/" target="_blank" rel="noopener">Google launches new Gemini Titanium cyber model – and a ‘stricter’ tier for access</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.zdnet.com/home-and-office/starlink-2026-cloudflare-report/" target="_blank" rel="noopener">Starlink wins in small countries – but struggles elsewhere, Cloudflare finds</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.zdnet.com/innovation/cloudflare-2026-report-bot-traffic-agents-chatgpt-claude/" target="_blank" rel="noopener">Bot traffic grew 94% in 2026, says Cloudflare – but the internet isn’t dead yet</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.zdnet.com/home-and-office/chatgpt-internet-trend-cloudflare-2026/" target="_blank" rel="noopener">How a ChatGPT trend sparked 2026’s biggest internet traffic spike – and exposed a darker shift</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.zdnet.com/innovation/how-to-use-google-gemini-free-ai-agent-muse-dots-rival/" target="_blank" rel="noopener">Google’s answer to Meta Muse and OpenAI Dots is here – and it’s free</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxPSGFKV0ZYTFFrbzFjWHFHSEExbTRncVpQaHFpTU53d2pwQ0ZYRlpoczE5X3k3Z0hldV9hOVgwd3JnSXkzU3g5MXNZYUVzTVBHVUxieVRRb1FxMTlvTl9femNIUkd6VUtJRElBOXByRlVONTVJdmRIb1doaGlBSW1aNFNfQjdkMlQzdHFEYnhMY0pNaXJMNVUwOW81M0pPUmNzVVVjWTRDUGN1Xzdqbm9DM1dwdGhDZnNiRE5leWpIRXJxN0M5YUZ2b1dNbU0yX0JjbE9EUlc5VHljUnF2c25mcFJtXzI?oc=5" target="_blank" rel="noopener">Google unveils Gemini Titanium, a cybersecurity AI model that found more than 100 critical vulnerabilities in 48 hours - VentureBeat</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE5hZXp2bmJJRkJQbE9MZEJ0OTVZS01XOVlxcDYxcHVTUl91bVBZa1B1Ump1Ui1yWi1zbXRXLU1zSGVrblplX2dTcWFkeDFOamx4VlU5czczWmVIVGRhXzVxODZhck5WUVBCSG0zS1haSEZ2UWs?oc=5" target="_blank" rel="noopener">Apple Vision Pro availability has reportedly dried up at most of Apple’s stores - The Verge</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOTDFab21zaXJMY281bXZlcjBGYTBnSkx1TTZldzZoYXU0a09iS0lsMzF0ZW9YT056LV9Zb2xpWF9VeWpabFZFQi12Y0U4cGJ1UHd6b1dGbEd1SHdBVzMtaEN4R1RGWnQ5TGI5V0xweF9tNVFPODl2bUFwUnBEZDhWb0RTUjFLamtNVVUyblVfa2dON3VnX2x6X2VEU0w5d2tjRnVCMw?oc=5" target="_blank" rel="noopener">Adobe will let Photoshop and Lightroom users turn off generative AI - TechCrunch</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1LMjFrNktQbGdXQ1dsYmprYXNwNzhrNi1VbFVSRnlCdWRiemNuSzI4a3dJV3J1ZzViYnl3VkFPWl90Nk02RU9jZ1JhbUc0UUxrbzg0ellob2dGdnR3TWg0Mkg2cHF4d2RmVlJ6S1ZkZ2Q?oc=5" target="_blank" rel="noopener">Android 17 QPR3 Beta 6 rolling out for Pixel - 9to5Google</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOLWJiT3M4SUZ6NmNVVjFkV0M3UDJ0UnlXSVlldy1aWU5Yc2dYR1pDSXJUVlVSUHMxWEdvUHFpRm1Bc25DQllsZklRTzZQNE82cGUyUVpwZy0zbHNseVU4QVh3a3l0aHh4MUUtaXpHNkNobkdVV1M3OGFwMmVXXzg1Uk4tZmZsS0lhQ2U4eldEa1ZmRzJRY2pLU2toZGp3Z0dLcHJLVWdrVjVId2hQVFVhT1lSYw?oc=5" target="_blank" rel="noopener">My Favorite Weird Game Handheld Got a Price Drop. What’s Next for the Playdate? - CNET</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxOTGVYeGRQdElSenhKLTN6ZVFaU3Q0dDRhT09QdnZUZVZveDFhWHFaRFFGUmVkZl9wMHc5OFlwSTBVNWxGXzJnak0zU1h4dFpUU2d1SGdtdXFrZGwxTjN4SEoyb3JrMmowaWtHUlBBZTFjYkYzY1lwQXdCUHNWNVFyME56LTI?oc=5" target="_blank" rel="noopener">OpenAI’s Skydive hailed as new breakthrough in consumer AI - Financial Times</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQa043V2hTN2tXc3hkeUk3d0pNV3JCejZkVHFCWWt5ZXp2b042a0RkRVdiZlF1Rlh0R0VaQS1OY2cyc0ZyV3lCY01fNUNRZlA0ZnppSXJKOGhxbUF5QXpIaE9mVy1GS25UaDJWRXJrSEVBRmgxT1NWMXlnOTNiajRydjJqMzN5cUZjaTJVMWV3?oc=5" target="_blank" rel="noopener">iOS 27.3 upgrades Apple’s Calendar app, here’s what’s new - 9to5Mac</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZ0FOa1NuS0FyNGhQTlJQQk9mR0dMMkV2ay16NDF6X2c0eUd6UkFFZFRaVG9EWUh6X2JlZk0yQVlNeGRlOXQ3N2pZY3FoTE1jNmZHVlV5ekY3cElrRmdNdVY5bTVlZkJ0bEhNT1p6clFmeFl4WXJENjNQc1dxN29QbTE5Rm81a1NJbkllQ3F4QklIb2RrdmVCOFI2dWRfLWg4bnBHSTFTNHE?oc=5" target="_blank" rel="noopener">Can airport USB chargers hack your phone? Here's the real risk - USA Today</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://aiweekly.co/issues/can-openais-astra-63-do-everything-people-are-trying" target="_blank" rel="noopener">AI Weekly Issue #548: Can OpenAI's Astra 6.3 do everything? People are trying</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://aiweekly.co/issues/point-and-click-hacking-is-here-what-free-ai-tools-can-and" target="_blank" rel="noopener">AI Weekly Issue #547: Point-and-click hacking is here: what free AI tools can and can't do</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://aiweekly.co/issues/anthropics-ai-tried-to-hide-its-reasoning-in-a-made-up" target="_blank" rel="noopener">AI Weekly Issue #546: Anthropic's AI tried to hide its reasoning in a made-up language</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://aiweekly.co/issues/eric-schmidt-on-ai-that-improves-ai-i-cant-keep-up-with-it" target="_blank" rel="noopener">AI Weekly Issue #545: Eric Schmidt on AI that improves AI: "I can't keep up with it"</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://aiweekly.co/issues/ai-is-now-the-most-cited-risk-in-the-feds-survey-87-up-from" target="_blank" rel="noopener">AI Weekly Issue #544: AI is now the most-cited risk in the Fed's survey: 87%, up from 50%</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://aiweekly.co/issues/google-is-the-latest-tech-giant-to-chase-typesafes-8-week" target="_blank" rel="noopener">AI Weekly Issue #543: Google is the latest tech giant to chase TypeSafe's 8-week-old Jev</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://aiweekly.co/issues/ai-week-ahead-data-center-pause-backers-could-win-15" target="_blank" rel="noopener">AI Weekly Issue #542: AI week ahead: data center pause backers could win 15 governor races</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://aiweekly.co/issues/big-tech-reports-ai-spending-wednesday-as-coreweave-debt" target="_blank" rel="noopener">AI Weekly Issue #541: Big Tech reports AI spending Wednesday as CoreWeave debt hits distress</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/" target="_blank" rel="noopener">Doctors are getting paid $500 an hour to create AI clones of themselves</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/" target="_blank" rel="noopener">Why dim software factories are the way forward</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/" target="_blank" rel="noopener">A landmark report forecast AI doom by 2030. We checked if it’s on track</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://www.technologyreview.com/2026/12/09/1148896/fraud-prevention-as-a-catalyst-for-growth/" target="_blank" rel="noopener">Fraud prevention as a catalyst for growth</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/" target="_blank" rel="noopener">The creator of Pokémon Go has built an AI model that mirrors the real world</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://www.wired.com/story/my-ai-agents-are-anticipating-my-needs-help/" target="_blank" rel="noopener">My AI Agents Are Starting to Anticipate My Needs, and I’m Scared</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://www.wired.com/story/meta-is-struggling-to-meet-its-own-data-center-targets/" target="_blank" rel="noopener">Meta’s Big Data Center Push Is Off to a Rocky Start</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://www.wired.com/story/mira-murati-talks-openai-intelligent-machines-and-artificial-movie/" target="_blank" rel="noopener">‘I Didn’t Betray Anyone’: Mira Murati on Building an OpenAI Competitor and Her Hollywood Portrayal</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://www.wired.com/story/google-nano-banana-3-ai-model-let-me-strip-my-selfie-and-yank-the-briefs-down/" target="_blank" rel="noopener">Google’s Latest AI Model Let Me Strip My Selfie—and Yank the Briefs Down</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/" target="_blank" rel="noopener">Google Takes on Meta’s Muse With Gemini Agent</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://www.wired.com/story/viral-anti-trump-ai-slop-account-is-run-by-forbidden-clothes-antisemitic-merch-store/" target="_blank" rel="noopener">That Viral Anti-Trump AI Slop Account Is Run by an Antisemitic Merch Store</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://www.wired.com/story/is-your-ai-employee-struggling-try-saying-i-love-you/" target="_blank" rel="noopener">Is Your AI Employee Struggling? Try Saying ‘I Love You’</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/" target="_blank" rel="noopener">The Jensen Huang Scandal Was Years in the Making—and Couldn’t Have Happened Without Trump</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.theverge.com/gadgets/1057643/baseus-picogo-ar11-power-bank-two-usb-c-cablesdeal-sale" target="_blank" rel="noopener">This compact 45W power bank with two built-in cables is down to $30</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.theverge.com/tech/1057759/apple-vision-pro-low-supply" target="_blank" rel="noopener">Apple Vision Pro availability has reportedly dried up at most of Apple’s stores</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.theverge.com/tech/1057600/amazon-alexa-smart-assistant-photos-mobile-app-search" target="_blank" rel="noopener">Alexa is coming to the Amazon Photos app</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.theverge.com/entertainment/1057402/avengers-doomsday-review" target="_blank" rel="noopener">Avengers: Doomsday is the quintessential Marvel disappointment</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.theverge.com/reviews/691319/best-switch-2-cases" target="_blank" rel="noopener">I tested several cases for the Switch 2 and these are the best</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse" target="_blank" rel="noopener">You can talk to Muse on Meta’s AI smart glasses now</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc" target="_blank" rel="noopener">Google scraps plan to force schools to allow AI summaries to use search</a></li>
+<li><span class="news-label">글로벌 기술</span><a href="https://www.theverge.com/column/1057587/optimizer-meta-apple-health-app" target="_blank" rel="noopener">Even Apple can’t make ‘health age’ a good idea</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE95WE85TFhacDFrdkcyTUc4am11SGV1ME9sSVp0b0R4cmllajVFTjFoRVlNWThpWUxzSGF3WVVyTjlHM05LSDVYZEV0RGt1ZnFheFc5MmJWcXl0cnowalVFd0Ytcm55TlFU?oc=5" target="_blank" rel="noopener">Top 10: LLM Hosting Platforms - AI Magazine</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE5aV3B5dHpacEs2X0ZuTEdxX251LUxjM1Z0eFh3OXJnR0ZRSDZYblJVaGNoWHdkYi1nSG5TLUZ0U3hpR25qM1JVdXQwdUNaU0FjbksybzNTSUtLWUZUek1v?oc=5" target="_blank" rel="noopener">Cumulative agentic skill creation through autonomous development and evolution - Nature</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOVi11Mzl1eXlfcGxYb1ZIOHdwbU1SaGh3UlJjMFRRcG1ua2lOWjhFenVrWEdULWFYejNadjRxcDE2Zy05SG9wQmlxc3RrZUhRdnFZUU5wZVpKSWFtTnY1NzZ3YVVCWkFkWnJBNlo2VzNqMUt5NURCQXNlR1F4aVprQVYzQl9NbUdySUQxTEZlWlZXS0tITnA0TTJnS0RXNWQtV2pXNW1R?oc=5" target="_blank" rel="noopener">How the Growing Adoption of Open-Weight LLM Models Impacts AI-Enabled Coding - Communications of the ACM</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPSnN1S2tfWnNZNW93S0I4ZGNwaC0tMFBSVmdDMUY1LW91VUlBcG12em5Wd3hFLUN0SjA4UVhDYjNwSF9PSjg5cGJleVBua18taGxsWEIxNGRNTG96Rmo0aE1oWFROT3FfR1lBaEtHUFlPaUNtTURjaUtGa3RfZEhCY1FmdF9ISmtyLVVjVVNneU5jNVplTUptLVBJbjBsdVl0ckl1X0ZNMDRQNHBFbW13OFExckJmU3huM1E?oc=5" target="_blank" rel="noopener">Yann LeCun Challenges the LLM Scaling Paradigm With a 109-Million-Parameter AI Model - Rebellion Research</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE5IWEVadUxWbkw5SmRjR1lHWjYtSWc2cm1DSDQ5OGloV0FJTkJwekFUOGVsYVVEaFZrZmtQdkIyUHVPc3BMZUdFaDBSNC00RDFUMkVBYktXeHVFMFU0dDREVkJnYVV5NHRBcjg0?oc=5" target="_blank" rel="noopener">And the Winner Is… Whoever the LLM Has Heard Of - Unite.AI</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://news.google.com/rss/articles/CBMifEFVX3lxTFBCcVRyeGZSd3NNYnVYSENBTzdsLUhwcjUwT0NYakNBMEZ4dDU1OGlmMUFWdjdiQnM1bVVZZTFUWTlKZi1ua1pMRXFEelRzVGh5YTBHdjZpNWFfRk1MUXduelJteUhVdjAtY2t2cUxRUi0xM1pjVUVkeTZINjc?oc=5" target="_blank" rel="noopener">Frontiers of privacy: unpacking the puzzle of AI and privacy - Access Now</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNckpWWFAzMFMxbTRkZ2wxbXphLXhCSGpUOWk4a0xla0RnYkhMUVc3MEp1b05ETTlRSC1UM0ozNUUzUmQ2OUhUVWZxRXcxMkFXRTFTeTh2SHM2NzJmWUFqMV9hYS1fM2ZBWUVMV2c2aXJwbkUzd2FsVHRHcm1xRGgxUEZSNGlPdFBBR2dtbXR6dHVzY0ktTi1WMG12ZTJzdkxLQkhZZ2Q3bHJvZw?oc=5" target="_blank" rel="noopener">How to Verify Court Filings and Prevent LLM Hallucinations in Expert Reports - Pasquale Pillitteri</a></li>
+<li><span class="news-label">AI·ML</span><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxOYkRhU2x4QVFEWlVQdmhTd1hhZW1PQjBNcGZVWENsaTg0eWtIUHQ3Y0FXRzItdjBFODdLbE5FQVI4bzRwYTcwSHlTSC1zTElxUFZVNkgtR2pGSG10YmlWYnlRX2VBWTVocjg0eUNueVdUdl84TUFLdENfX2pjZ2g0aDg0MlVWWDEtQ0dIbU9ab2hLOWdfb2hXZXFQOXZUQkNOQWxINTNfaWZ0MEVTTFlGQ21VWEdkNVUyUVhFWldWSFpqQQ?oc=5" target="_blank" rel="noopener">Goodfire bags $200M in funding to help frontier labs understand their AI model’s behavior - SiliconANGLE</a></li></ul>
+</details>
+    <details>
+  <summary>🇰🇷 한국어 뉴스 (70건)</summary>
+  <ul class="news-items"><li><span class="news-label">국내 IT·기술</span><a href="http://www.bloter.net/archives/537737" target="_blank" rel="noopener">SK건설, ‘친환경 회사’로 불러주세요</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="http://www.bloter.net/archives/537723" target="_blank" rel="noopener">‘조선史’ 새로 쓴 삼성중공업, 2조8000억 규모 컨테이너선 수주</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="http://www.bloter.net/archives/537639" target="_blank" rel="noopener">[넘버스]현대엘리베이터 창사 후 유동성 ‘최대’…현대그룹 재건에 쓰일까</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="http://www.bloter.net/archives/537698" target="_blank" rel="noopener">LG 인적분할 통과…’화이트박스’가 반대한 3가지 이유는</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="http://www.bloter.net/archives/537676" target="_blank" rel="noopener">웨이브, 오리지널 콘텐츠 투자 늘린다…”2025년까지 1조원 목표”</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="http://www.bloter.net/archives/537683" target="_blank" rel="noopener">‘시작이 좋다!’ 현대차, 스타리아·아이오닉5 사전계약 흥행 또 흥행</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="http://www.bloter.net/archives/537673" target="_blank" rel="noopener">스냅챗, 틱톡 ‘듀엣’ 유사기능 ‘리믹스’ 테스트</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="http://www.bloter.net/archives/537664" target="_blank" rel="noopener">뉴욕타임스 최초 ‘NFT 칼럼’, 56만달러 낙찰</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://www.mk.co.kr/news/society/12236343" target="_blank" rel="noopener">지금까지 단 한번도 없었다…제주 서귀포 해안서 처음 발견된 생명체</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://www.mk.co.kr/news/business/12235745" target="_blank" rel="noopener">세이프AI, 지능형 영상검색·추적 솔루션 ‘세이프서치’ 사업화</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://www.mk.co.kr/news/realestate/12236335" target="_blank" rel="noopener">노원구 월계주공2단지 58.65㎡, 6억 7천만원 `최근 3년 신고가` [MAI부동산]</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://www.mk.co.kr/news/realestate/12236336" target="_blank" rel="noopener">노원구 월계동 한진한화그랑빌 59.94㎡ 11억 9천만원 최근 3년 신고가 [MAI부동산]</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://www.mk.co.kr/news/realestate/12236337" target="_blank" rel="noopener">노원구 하계동 미성 84.94㎡ 10억 5천만원… 최근 3년 신고가 [MAI부동산]</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://www.mk.co.kr/news/realestate/12236338" target="_blank" rel="noopener">양천구 목동 현대 83.16㎡, 18억 1천만원 최근 3년 신고가 [MAI부동산]</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://www.mk.co.kr/news/realestate/12236339" target="_blank" rel="noopener">강서구 방화동 마곡중앙하이츠아파트 59.34㎡ 8억 800만원… 최근 3년 신고가 [MAI부동산]</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://www.mk.co.kr/news/realestate/12236340" target="_blank" rel="noopener">금천구 럭키남서울아파트 49.75㎡ 5억 8천만원 거래… 최근 3년 신고가 [MAI부동산]</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE54dGprN3lDNnpXVXdLS0RkMXVMcEtPT3JjMXlvaHNFcVJlLUNMQXNtODV1QUhpc2VKRXNTR2ZGaTlrcjJRVWtua0sxeC10dk02a3RYWUo2STkyUQ?oc=5" target="_blank" rel="noopener">한은 지방 이전에 반기 든 신현송 "경제·금융 중심지에 있어야" - 한국경제</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTFAwMFU1RlR5TnJjSzdab196X0pkbEtfXzJDcGhyRXNsWW5vdWRPN2I3ZXJULTVnTEhUMDhRWVRXWlg5aWdfSWhQSlNUMjljTXI4ZmtYRUFVY180VzJHTkHSAWNBVV95cUxQeHQ3MU5qZmRKLTB6NUNjY3lBRXR3WTN1SlRGTnc4V0pUQTJPalh6NVRkTXNsczduRnFTVHlSVk1CWmd4cGNkZmtlM0VNNjZ1YXhDTmIyRHctSGgtdkowbVpUalE?oc=5" target="_blank" rel="noopener">신현송 총재 “한은 본점, 경제·금융 중심지에 있어야” 지방 이전설에 반기 - 채널A</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DX01OQzF2UGpCXzU3QkRmcUl3NVcxMnhWZDhOVDY0aVJDNzdrU0U1NFRNLVExM3J5RmY4Z19DYU5yUmh5dEFKb2FBZU1QeE9sUjN6X0Y3bUNhV1XSAWBBVV95cUxNTjZNQTVWRkFNNGdLaW50bWRuQzBoWHFDWEg1RHNIRC1QV1ZDMXYtRjJyOU53ZHRZLXYtVjAzbGY5NkJZMWM4ejJCTFpTbUwyVzFQNm9XTmJUM3ZpM2xIaVc?oc=5" target="_blank" rel="noopener">[속보] 한은 총재 "한은 본점, 경제·금융 중심지에 있어야" - 연합뉴스</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE5SN3R5STBWZWd1d0s2cG12SXo4TldYcmxRbHpkcFIwZ2tMcEpNMWNweXY1a3pUM2pvOWpiZU03QUJlaWs3aHg2UnIxNHNQSTl6ZXJsQ0ZDZThfLVdSUTlkZVZEWFo0c2pJU3c?oc=5" target="_blank" rel="noopener">한은 지방 이전설에 노조·총재 모두 반발…"경제·금융 중심지에 있어야" - 경북도민일보</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFBRQVNPUTV1U2xqXzVXdnZ4YWxmci0zeDhkYnhXVlZOTElqU3RxbElyV2JWZUstOHZjNjJReDJxWnZGaXVBd0pCY1BtSC1pNVdBMUxRUjkzVV9tYXNiZThKeVpQcTlidGhRX0hOVTUtWQ?oc=5" target="_blank" rel="noopener">[속보] 한은 총재 "한은 본점, 경제·금융 중심지에 있어야" - 전남일보|진일보</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFAwNF91U3ZrWDVFMk0tWEU4dVhxU09yZDJfemVieHMtWTlMVjJMOXA2b3Bkelc4enNhcjAyU0lvdm9LaHY4VDdjUDY4a21RRzYxbkZUdHRhYmQtWXBPUmQweThVSlh3NXBjRjNzdHBacw?oc=5" target="_blank" rel="noopener">한은 총재 "본점은 경제·금융 중심지에"…세종 이전설 제동 - 대전일보</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE9HTDVtNnkzY3o2M0RRSHRKR1ZremJTVTg3MVRGOGxQN0czX19TLTNrQTFzQW8zZHZXdzdNQ2psRWFFV1ZOb1c5NUwzcXltVGpEVUZKLUcyQjZzTThYdEwyLUFIVHhiTjJ5OGdGSk04MjRQRmRC?oc=5" target="_blank" rel="noopener">신현송 "한은 지방 이전 시 대외신인도에 부정적…경제·금융 중심지에 있어야" - 부산일보</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxOX2VITUZBRV9SZmlQTUNYY0g4b0xvdVIydWJ1NXp6ZEppT04tZU0tUkR5eEZQYzJxTkU2MmFSdGFYWThBMG85UmxWUjZYT1h4aDVLUWlwcmpVbThaVm1ZcEQxbnBHUlRjNFVrZDhmbENxTzZTTlJiNTZiRkRTRW15UEtCQmExbEZkazhTeFJB?oc=5" target="_blank" rel="noopener">한은 세종 이전 추진… 신현송, 반대 입장 - 조선일보</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxNc1JXbEdyd01RcXBETDVsOG5KSHdBeFFnNXBoelYxTVlsc1lVM25vaVdJeGJVNVZtbTR3ZzdSTFRiTUFnOU9FOTdqNENxQnZ6b3QwQ1BxckJVV2NjZV81Z2poSGs0bkl2ZWhzX3F6RkJXaU1XLWUyNGVqQnk4NVV0Sg?oc=5" target="_blank" rel="noopener">"반도체 다음은 이것, AI 미래를 믿는다면 묵묵히 사 모아도 좋은 것" - 조선일보</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxNN0ZOSXRrSGwyRjR6ZDYtTGNtR2lqTWVPM3JzUWR6aUpfMG9jX0ZDM2pBYVBBcHVsWVN4OXN1a2JmWko5d1ZXRkRCYWxfVnMzT0tkZWlLOWt1TldYRW53MW84ZFd1blY3QmhfamlKaktKODlPaWhhTi1iVGtQaXZFUU83Yw?oc=5" target="_blank" rel="noopener">혹평받는 ‘모두의 AI’... “수능 수학 22점” 글도 올라와 - 조선일보</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxNaE5xY05TRmtTNWRISWtVdWp4RmpXMUxYN1JoVVZHcG5TaWNUcFQzcUNHTU1uUS1yQk9ZcndvaFBLSHB1bzdkOHlyZUViRnVuam9pNnRkWklvWGN0YVVhOXVkckdoVUE5eWtOaVVOSE1CZ3gwNVF1V2pWRVFzNi1OaA?oc=5" target="_blank" rel="noopener">김어준은 이해 못 한 ‘순채 열풍’…전국 알바생들 카메라 켰다 - 이데일리</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE5tWEJTeHZUbUNkZ1JuNF9iNV9fUWtOY1pmanlabkprRlZwdGlzTXdzV1NCbWJEVWdTZ2FHMmVKX0IySElQUXNNZTY0YURMU2VkdGc?oc=5" target="_blank" rel="noopener">“3억 주고 화물트럭 샀는데”…사람 없는 이케아 트럭, 350km 달렸다 - 매일경제</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE1hU2JsZ0taNFVsemNZTWhFWmNXLTBEYkNYdWpFcVBYUzNna2dxVWh0eG1mUERzaVczU0otM0xhSGJ3cDRCVGhzRzBFT29fMGloNW1IQnd3Z1NIV0R5SVVKdjQ2eks3SjFHRlJzZkFRYTNiWXg4b05v0gFmQVVfeXFMUDRZdE1ZU0Eycm5hWFZjckNibmZpLUZmZUhQWmZiZVdEYnVINGNxSHZGdGxvVVdUUTVfQ0lVTWhNb3ZqZW5vR1MtM3NoUjBsQUNXUzFDckUyeVVHejVrdEQtcE1NaThB?oc=5" target="_blank" rel="noopener">안철수 재산 4200억 늘었다…안랩株 5개월새 5배 폭등 - 동아일보</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxPcDZDQ0dzLTVhRzMycnB6SUk1WkZZeFNWVWNBMm5kOWZSbHQ5YmNvNjNMdGN1eGNEUENwdzlsOWU4VzZLUkxyS3FsRml6YzMydkVPd1I0OGtGdEJwTGp5R0FBOVJCUmtiNXhRSXFxcHdBRVNyV1E1Q3VtZnRpdWVsQnRrTQ?oc=5" target="_blank" rel="noopener">낸드 이어 D램도 이상 신호… 치솟던 메모리 가격에 ‘균열’ - 조선일보</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFBZck0xQ3FJS3hNZkRnOHRaODRWWjd1cXN4R3dxWlUzT3NCNFhnb2ZNeG9jOUZobkxZNlNva1pMaExhQkhhbWx3clBxbTdGTXZUTXJHQ1BRT2NFMDlMcWhUR25uQW5Ea0tBaUhPTEhMVQ?oc=5" target="_blank" rel="noopener">“공부 0시간”…AI 에이전트로 대학 학위증 딴 개발자의 고백 - 한겨레</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxOVjlvWmNlY2xmbmZTVEFjeElUZ0hzb1ZLQnRFeUJSaGliNEdvRHZhR0o3eWNaNmVQQmlTN2dSdUxDaG1QU2tHNDFVWWJVMWMydDZTaFlXZl9lZjg3NkdURFZFUmFaNVRBS18zTnNId0N6YkJoSjViMFlkWUpLSGliYTNKdkh6TzJuWGc?oc=5" target="_blank" rel="noopener">"中 못 따라올 제품 만들자" 수소차 밸브 첫 개발 - 조선일보</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBPazJQMm9SRnFMaFpZM0tuWE5aNmlnVGhIUUpralU3aHppRnJ3SFhKRUgyZWFYVkdSYzBaMmV2OXVyVDJ1SU04Z1NWeUx5ZHhubEl3ZUZUQnRLd0XSAWBBVV95cUxQZjN2eFQ3QW1pNnVZcm9iMzRuY1RjVmQ2TENZRDRQUW9fakRFOVY5VkktZVVNem5PUHRRNERuNThaUHpMbHB5MzBWNmg0UlRrYnp4OEhHWDBvenBlR0pueGU?oc=5" target="_blank" rel="noopener">'AI기술과 富' 누가 독점하나…'예측 수단, 새로운 권력의 탄생' - 연합뉴스</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTE1QNzlreWFrenRLZGhkNC05eVdfVVpJZWxOTm9PU0l5bkl1MGJxUnoyX2dJZmRqYV82TEhxZy05R2dMSFkzaGdSYmVremtfb1Qz0gFTQVVfeXFMUGI0RUhEZEg0YUZXSW9wZFhvSVFBOGZlZzI5X2ZVTG1MNXAtNWp4UVpSUmhkUWx6YXdJcGlBWlFaZW9BQ3YtOVZHM013dk1NSGtpa2M?oc=5" target="_blank" rel="noopener">미국 4개 주, 안전 위험 이유로 미·중 초지능 기업 제소 - VOA 한국어 홈페이지</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE52RGVBMTBDREFjeU1oU1EzLWRYSXhBZl9UU0ZnQ3REZ1ZxbnViTEFtZ1NkNUxITTBULXoySGFRX0tJdWJ5VkVUTUJaeTRKMTFRYmt4bFRLOXRUQQ?oc=5" target="_blank" rel="noopener">충북도, AI로 자활복지 혁신 가속화 - 브릿지경제</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTFBodEpZRzE0UGQ4Mk5vWk5LbzlMQXAwOTF2YURHZG0tOE9hbnNLMWw5Z2piOVZDOEVodFRKWGFZWkZrOEpwbTZkV0RNQ2Y3VXpJQ0gxWU1WUXRaMTRRQm90WmlzU1hrdUVQZTZEZUNCNXpUUHR2ZnZpVG1R?oc=5" target="_blank" rel="noopener">인공지능(AI) 기술을 바탕으로 농산물 품질평가 과학화에 앞장서다! - 서울Pn</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5TdnFnWF94S2REd25PZlRWUEhwWVB1enRlYzluaXllRndobXYxUHF4Zkt5WHppQm1YX3dScGFGS0xiRHhiSHdPZWZuY0VlZGx4SjhQYVd0dVRlRDdyN0NnT25xOFhvMzA?oc=5" target="_blank" rel="noopener">인천시, 인공지능(AI)·인공지능 전환(AX) 기술혁신 협의체 출범 - 경기매일</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE9Yb0o3bW80MG9pZ05nLTVCbHBTNk51b1NaRlR4VFpsaHpWX1FsRlFTZHZybF9zdHhfOTV0YzNvLWd4WldjemMySWlFSXl4RnFyaVE?oc=5" target="_blank" rel="noopener">교육부, 인공지능(AI) 기술로 세상을 이롭게, 디지털새싹 문제해결 경진대회 성황리에 마쳐 - 케이에스피뉴스</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE4xcmRNbHNwMDRWVUU1dENHcmFNOVhCRHQ4VGo2VXdPUGphMXVEMnFJdFZqV0V2RkFSZk5DR2szX283QTJKb1A4MGlTVjNhdnVwZTNLSTFpaDRrWkpxcTJvUi0zcEdLSmhncEVELWFB0gFzQVVfeXFMT1NEaGh0cEpUeVBvRnRNREQwRXRtdTVPdzFNSUJwRS02M2I5T0dRdXRJVERETnltZVZhWmF6NVZJR0s1bnJ6WVhUaWg5S0hvaHNUbWpXdTd1dWxoeVNfXzlDa1RONXBfVDB0d1ZFWVZFYmlkYw?oc=5" target="_blank" rel="noopener">인천을 AI 기술 시험장으로…검증된 기술 세계 도시로 확산 - 한국일보</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxOTVhFTEcwVkZkYWU4NDdsMDFTc3JQTVhyUFIyVmxEc2RzSmMzeDlkX3RUbUFUR3M3Z2dVNHdHU2QzVzAycDg4TUxVbV9FLWNPQXNUaHdYc1UtMTJ5T3p4WE5IYnJUOWpiZXA1b0ZwdS1QYjByMS01eDlkZmx6Vl90cw?oc=5" target="_blank" rel="noopener">한양대, 개인정보 노출 없는 AI 기술로 ‘인공지능 챔피언’ 대상 - 이데일리</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.etnews.com/20261217000019" target="_blank" rel="noopener">삼성전자, 텍사스 공장 3곳 추가 건설…투자 181조원으로 확대</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.etnews.com/20261217000015" target="_blank" rel="noopener">애플, 마이크론에 11.5조원 투입…美 메모리 공급망 구축</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.etnews.com/20261217000014" target="_blank" rel="noopener">구글, 보안 특화 AI '제미나이 티타늄' 공개…벤치마크 8개 부문 1위</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.etnews.com/20261217000011" target="_blank" rel="noopener">구글, 아동 계정에 AI 강제 적용…1.4조원 벌금 '역대 최대'</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.etnews.com/20261217000010" target="_blank" rel="noopener">美 4개주, 美·中 AI 기업에 집단소송…고위험 AI 개발 중단 요구</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.etnews.com/20261217000003" target="_blank" rel="noopener">통합 대한항공 17일 출범…조원태 “대한민국 항공산업 새 시대”</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.etnews.com/20261216000423" target="_blank" rel="noopener">강에 빠진 개 살리려…두 손으로 얼음 깬 남성</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.etnews.com/20261216000368" target="_blank" rel="noopener">엄마·아빠는 공부 잘했는데 너는 왜?…“아이 성적 67%는 부모 닮는다”</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.etnews.com/20261216000102" target="_blank" rel="noopener">유클리드소프트, ETRI 온디바이스 AI 보안 기술 이전…모델 복제·무단 사용 방지</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.etnews.com/20261217000029" target="_blank" rel="noopener">유밥, 레코스와 업무협약… 기업교육 성과 디지털배지로 남긴다</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.etnews.com/20261216000387" target="_blank" rel="noopener">상인 떠난 밤, AI 로봇이 전통시장 불씨 찾는다…버넥트, 서울 화재순찰로봇 공급</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.etnews.com/20261217000002" target="_blank" rel="noopener">마키나락스, LIG시스템과 국방·제조 AI 상호 협력 시동</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.etnews.com/20261216000436" target="_blank" rel="noopener">정우마루, AI 에이전트 실행 통제 기술로 글로벌 기업용 AI 시장 공략</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.etnews.com/20261216000433" target="_blank" rel="noopener">서울경제진흥원 공식 유튜브 채널 '스바TV', 실버버튼 획득</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.etnews.com/20261216000426" target="_blank" rel="noopener">한국렌탈, 자체 개발 AI 시스템 9종 구축…전사 AX 혁신 본격화</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.aitimes.com/news/articleView.html?idxno=218500" target="_blank" rel="noopener">[12월16일] 마침내 '자비스'가 등장했다는 말이 나오는 이유</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.aitimes.com/news/articleView.html?idxno=218530" target="_blank" rel="noopener">구글, 사이버 보안 모델 '제미나이 티타늄' 출시...미소스도 앞서</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.aitimes.com/news/articleView.html?idxno=218503" target="_blank" rel="noopener">오픈AI '닷츠', 사용자 대신 외부인과 이메일 주고받으며 업무 처리</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.aitimes.com/news/articleView.html?idxno=218505" target="_blank" rel="noopener">구글, 맥용 제미나이 '컴퓨터 유즈' 무료 제공...한국도 포함</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.aitimes.com/news/articleView.html?idxno=218506" target="_blank" rel="noopener">메타, 개인용 AI 에이전트 '뮤즈' 윈도우 앱 출시...PC 직접 조작</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.aitimes.com/news/articleView.html?idxno=218520" target="_blank" rel="noopener">엔비디아, 0.018초 만에 판단 내리는 에이전트용 오픈 모델 공개</a></li>
+<li><span class="news-label">국내 IT·기술</span><a href="https://www.aitimes.com/news/articleView.html?idxno=218523" target="_blank" rel="noopener">오픈AI 'GPT-6 사이버', 기존 공격 실패하자 실시간으로 공격 방식 변경</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://news.einfomax.co.kr/news/articleView.html?idxno=4450018" target="_blank" rel="noopener">반도체 반등 기대감↑…&quot;하이닉스 자사주 종료 속 외인 수급 관건&quot;</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://news.einfomax.co.kr/news/articleView.html?idxno=4450017" target="_blank" rel="noopener">진짜 반등 & 반도체 신뢰 회복 '이 때' 부터 판 바뀝니다</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://news.einfomax.co.kr/news/articleView.html?idxno=4450016" target="_blank" rel="noopener">엔비디아 신저가 vs 앤트로픽 신고가 지금 시장이 보내는 신호는</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://news.einfomax.co.kr/news/articleView.html?idxno=4450014" target="_blank" rel="noopener">밖에선 국무총리상 '모범 CEO' 회의실에선 "맞을 준비 됐나!?"</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://news.einfomax.co.kr/news/articleView.html?idxno=4450015" target="_blank" rel="noopener">CU 외국인 매출 역대 최고치…국적·소비·지역 다변화</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://news.einfomax.co.kr/news/articleView.html?idxno=4450013" target="_blank" rel="noopener">내년 GPU 추월하는 ASIC…AI 반도체 '설계의 시대' 열리나</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://news.einfomax.co.kr/news/articleView.html?idxno=4449990" target="_blank" rel="noopener">삼성전자 미국에 960억달러 투자와 뉴욕증시 급등 등 이시각 주요뉴스</a></li>
+<li><span class="news-label">국내 경제</span><a href="https://news.einfomax.co.kr/news/articleView.html?idxno=4450012" target="_blank" rel="noopener">코스맥스, 연구개발 강화 정기인사…24명 임원 발탁</a></li></ul>
+</details>
+  </div>
+
+    <div class="foot">
+      <span>AI News Brief</span>
+      <span>Generated by Gemini 2.0 Flash</span>
+      <span>chamgil71/dailynews</span>
+      <span>생성 2026-12-17 09:06 KST</span>
+    </div>
+  </div>
+</body>
+</html>
