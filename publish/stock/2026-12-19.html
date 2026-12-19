@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI 자동 생성 주식 시황 브리핑">
+  <title>2026-12-19 (주간) 주식시황 — AI News Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;500;700&display=swap" crossorigin>
+  <style>
+  
+  :root {
+    --color-blue:        #8b2a1f;
+    --color-blue-light:  #c4735a;
+    --color-blue-50:     #fdf4ee;
+    --color-blue-200:    #e8c9b8;
+    --color-navy:        #2b231a;
+    --color-bg:          #f4ede0;
+    --color-card:        #ece2cf;
+    --color-border:      #c8bda7;
+    --color-text:        #1a1612;
+    --color-muted:       #8a7e6f;
+    --color-code-bg:     #ece2cf;
+    --color-green:       #4a6741;
+    --color-green-50:    #f0fdf4;
+    --color-green-200:   #bbf7d0;
+    --color-orange:      #8b5a2a;
+    --color-orange-50:   #fff7ed;
+    --color-orange-200:  #fed7aa;
+    --color-up:          #4a6741;
+    --color-up-50:       #f0fdf4;
+    --color-up-200:      #bbf7d0;
+    --color-down:        #dc2626;
+    --color-down-50:     #fef2f2;
+    --color-down-200:    #fecaca;
+    --font-sans:         'Noto Serif KR', Georgia, serif;
+    --leading-base:      1.8;
+  }
+  
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: var(--leading-base);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── 헤더 ── */
+  header {
+    background: var(--color-navy);
+    color: #fff;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    height: 58px;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,.22);
+  }
+  header .logo {
+    font-size: 1.05rem; font-weight: 700; letter-spacing: -.3px;
+    margin-right: 24px; white-space: nowrap; cursor: pointer;
+  }
+  header .logo .accent { color: var(--color-blue-light); }
+  .header-nav {
+    display: flex; align-items: center; height: 100%; flex: 1; gap: 2px;
+  }
+  .hnav-tab {
+    display: flex; align-items: center; height: 100%;
+    padding: 0 14px;
+    color: rgba(255,255,255,.6);
+    text-decoration: none; font-size: .875rem; font-weight: 500;
+    border-bottom: 3px solid transparent;
+    border-top: none; border-left: none; border-right: none;
+    cursor: pointer; background: none;
+    transition: color .15s, border-color .15s; white-space: nowrap;
+  }
+  .hnav-tab:hover { color: rgba(255,255,255,.9); }
+  .hnav-tab.active {
+    color: #fff; font-weight: 600;
+    border-bottom-color: var(--color-blue-light);
+  }
+  .tab-label { pointer-events: none; }
+  @media (max-width: 600px) {
+    header { padding: 0 12px; }
+    header .logo { font-size: .95rem; margin-right: 6px; }
+    .tab-label { display: none; }
+    .hnav-tab { padding: 0 10px; }
+  }
+  .header-actions {
+    display: flex; align-items: center; gap: 8px; margin-left: auto;
+  }
+  .btn-icon {
+    background: none; border: none; color: rgba(255,255,255,.65);
+    cursor: pointer; padding: 6px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    transition: color .15s, background .15s; text-decoration: none;
+  }
+  .btn-icon:hover { color: #fff; background: rgba(255,255,255,.1); }
+  .btn-subscribe {
+    font-size: 12px; font-weight: 700; letter-spacing: .03em;
+    padding: 5px 13px; border-radius: 20px;
+    background: var(--color-blue); color: #fff !important;
+    text-decoration: none; white-space: nowrap;
+    transition: opacity .15s;
+  }
+  .btn-subscribe:hover { opacity: .8; }
+
+  /* legacy nav fallback (nav.js 교체 전 id="site-nav" 깜빡임 방지) */
+  header nav a {
+    color: rgba(255,255,255,.6); text-decoration: none;
+    padding: 0 14px; font-size: .875rem;
+    display: flex; align-items: center; height: 100%;
+  }
+  header nav a.active { color: #fff; font-weight: 600; }
+
+  /* 탭별 활성 border 색상 + 배경 강조 (뉴스=파랑, AI이슈=보라, 주식=초록) */
+  .hnav-tab[data-section="news"].active     { border-bottom-color: #60a5fa; background: rgba(96,165,250,.12); }
+  .hnav-tab[data-section="ai-issue"].active { border-bottom-color: #a78bfa; background: rgba(167,139,250,.12); }
+  .hnav-tab[data-section="stock"].active    { border-bottom-color: #4ade80; background: rgba(74,222,128,.12); }
+  .hnav-tab[data-section="archive"].active  { border-bottom-color: #60a5fa; background: rgba(96,165,250,.12); }
+
+  /* ── 허브 섹션 카드 ── */
+  .hub-sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .hub-section-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    text-decoration: none;
+    color: var(--color-text);
+    transition: border-color .15s, box-shadow .15s;
+    display: block;
+  }
+  .hub-section-card:hover {
+    border-color: var(--color-blue);
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  .section-abbr {
+    display: inline-block;
+    font-family: ui-monospace, monospace;
+    font-size: .68rem; font-weight: 700; letter-spacing: .1em;
+    color: var(--color-blue);
+    border: 1px solid var(--color-blue-200);
+    background: var(--color-blue-50);
+    padding: 2px 6px; border-radius: 3px;
+    margin-bottom: 10px;
+  }
+  .hub-section-card h3 { color: var(--color-navy); margin: 0 0 4px;
+    font-size: .95rem; font-weight: 700; }
+  .hub-section-card p { color: var(--color-muted); font-size: .85rem; margin: 0; }
+
+  /* ── 컨테이너 ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 36px 20px 80px; }
+
+  /* ── 카드 ── */
+  .card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  }
+
+  /* ── 타이포그래피 ── */
+  h1 {
+    font-size: 1.5rem; color: var(--color-navy);
+    font-weight: 800; line-height: 1.25; margin-bottom: 8px;
+  }
+  .section-kicker {
+    font-size: 10px; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--color-blue);
+    display: block; margin-bottom: 2px; font-family: ui-monospace, monospace;
+  }
+  h2 {
+    font-size: 1.15rem; color: var(--color-navy); margin: 2em 0 .6em;
+    padding-bottom: 6px; border-bottom: 2px solid var(--color-navy);
+    font-weight: 700; line-height: 1.3;
+  }
+  h3 {
+    font-size: .97rem; color: var(--color-navy);
+    margin: 1.3em 0 .4em; font-weight: 600;
+  }
+  p  { margin-bottom: .85em; }
+  a  { color: var(--color-blue); text-underline-offset: 2px; }
+  ul, ol { padding-left: 1.4em; margin-bottom: .85em; }
+  li { margin-bottom: .3em; }
+  hr { border: none; border-top: 1px solid var(--color-border); margin: 1.8em 0; }
+  code {
+    background: var(--color-code-bg); padding: 2px 6px;
+    border-radius: 4px; font-size: .87em;
+    font-family: ui-monospace, monospace;
+  }
+  pre {
+    background: var(--color-code-bg); padding: 12px 14px;
+    border-radius: 6px; overflow-x: auto;
+    white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+  }
+  pre code { background: none; padding: 0; }
+  blockquote {
+    border-left: 3px solid var(--color-blue);
+    padding: 8px 16px;
+    background: var(--color-blue-50);
+    border-radius: 0 6px 6px 0;
+    margin: 1em 0;
+    color: var(--color-muted);
+  }
+  mark { background: #fef08a; border-radius: 2px; padding: 0 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid var(--color-border); padding: 8px 12px;
+           text-align: left; font-size: .88rem; }
+  th { background: var(--color-blue-50); color: var(--color-navy); font-weight: 600; }
+
+  /* ── 태그 (배지 대체 — 이모지 없이, 모노스페이스) ── */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+  .tag {
+    font-size: 11px; font-weight: 600; letter-spacing: .05em;
+    border: 1px solid var(--color-border);
+    padding: 3px 9px; border-radius: 4px;
+    color: var(--color-muted);
+    font-family: ui-monospace, monospace;
+    white-space: nowrap;
+    background: var(--color-bg);
+  }
+  .tag-up   { background: var(--color-up-50);   color: var(--color-up);
+              border-color: var(--color-up-200); }
+  .tag-down { background: var(--color-down-50); color: var(--color-down);
+              border-color: var(--color-down-200); }
+  /* 링크 태그 — hover + 44px 모바일 터치 타깃 */
+  a.tag {
+    position: relative;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--color-muted);
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  a.tag:hover {
+    background: var(--color-navy);
+    color: #fff;
+    border-color: var(--color-navy);
+  }
+  a.tag::after {
+    content: '';
+    position: absolute;
+    inset: -12px -2px;
+  }
+
+  /* 구버전 .badge 호환 */
+  .meta { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+  .badge { font-size: 11px; font-weight: 600; border: 1px solid var(--color-border);
+    padding: 3px 9px; border-radius: 4px; color: var(--color-muted);
+    font-family: ui-monospace, monospace; background: var(--color-bg); }
+  .badge-green { background: var(--color-up-50);   color: var(--color-up);
+                 border-color: var(--color-up-200); }
+  .badge-orange { background: var(--color-down-50); color: var(--color-down);
+                  border-color: var(--color-down-200); }
+
+  /* ── 온도 인디케이터 (주식 전용) ── */
+  .temp-indicator {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; padding: 4px 12px;
+    border: 1.5px solid var(--color-border); border-radius: 4px;
+    font-family: ui-monospace, monospace; margin-bottom: 16px;
+  }
+  .temp-neutral   { color: var(--color-muted); }
+  .temp-risk-on   { background: var(--color-up-50);   color: var(--color-up);
+                    border-color: var(--color-up-200); }
+  .temp-rising    { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+  .temp-risk-off  { background: var(--color-down-50); color: var(--color-down);
+                    border-color: var(--color-down-200); }
+  .temp-recession { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+
+  /* 주식 수치 색상 */
+  .change-pos { color: var(--color-up);   font-weight: 600; }
+  .change-neg { color: var(--color-down); font-weight: 600; }
+
+  /* ── 뉴스 목록 ── */
+  .news-label {
+    display: inline-block; font-size: .72rem; font-weight: 600;
+    background: var(--color-bg); color: var(--color-muted);
+    border: 1px solid var(--color-border);
+    padding: 1px 6px; border-radius: 3px; margin-right: 6px;
+    font-family: ui-monospace, monospace; white-space: nowrap;
+  }
+
+  /* ── 아카이브 목록 ── */
+  .archive-list { list-style: none; padding: 0; }
+  .archive-list li { border-bottom: 1px solid var(--color-border); padding: 12px 0; }
+  .archive-list li:last-child { border-bottom: none; }
+  .archive-list a { font-weight: 500; font-size: .95rem; text-decoration: none;
+                    color: var(--color-text); }
+  .archive-list a:hover { color: var(--color-blue); }
+  .archive-list .date { color: var(--color-muted); font-size: .82rem;
+    margin-top: 2px; font-family: ui-monospace, monospace; }
+
+  /* 아카이브 검색 타입 배지 */
+  .arc-result { padding: 8px 0; border-bottom: 1px solid var(--color-border);
+    font-size: .88rem; line-height: 1.55; }
+  .arc-result:last-child { border-bottom: none; }
+  .arc-type { display: inline-block; font-size: .68rem; font-weight: 700;
+    padding: 1px 5px; border-radius: 3px; margin-right: 4px;
+    vertical-align: middle; font-family: ui-monospace, monospace;
+    letter-spacing: .05em; }
+  .arc-type-news  { background: var(--color-blue-50);  color: var(--color-blue);
+                    border: 1px solid var(--color-blue-200); }
+  .arc-type-ai    { background: #f5f3ff; color: #5b21b6;
+                    border: 1px solid #ddd6fe; }
+  .arc-type-stock { background: var(--color-up-50);    color: var(--color-up);
+                    border: 1px solid var(--color-up-200); }
+  .arc-date { font-family: ui-monospace, monospace; font-size: .76rem;
+    color: var(--color-muted); margin-right: 4px; }
+  .arc-date a { color: var(--color-muted); text-decoration: none; }
+  .arc-label { display: inline-block; font-size: .68rem; background: var(--color-bg);
+    color: var(--color-muted); border: 1px solid var(--color-border);
+    border-radius: 3px; padding: 1px 5px; margin-left: 5px; }
+  .arc-result a { color: var(--color-text); text-decoration: none; }
+  .arc-result a:hover { text-decoration: underline; }
+
+  /* ── 푸터 ── */
+  footer {
+    text-align: center;
+    color: var(--color-muted);
+    font-size: .8rem;
+    padding: 24px;
+    border-top: 1px solid var(--color-border);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 600px) {
+    .card { padding: 18px 16px; }
+    header .logo { font-size: .95rem; }
+    .hub-sections { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* 주식 페이지 전용 — 공통 CSS 이외에 필요한 것만 */
+  </style>
+</head>
+<body>
+  <!-- templates/header.html -->
+<header>
+  <div class="logo" onclick="location.href='../index.html'" style="cursor:pointer;">AI <span>News</span> Brief</div>
+
+  <nav class="header-nav">
+    <a class="hnav-tab" href="../index.html" data-section="news"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" style="flex-shrink:0"><path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2zm15 2h-4v3h4V4zm0 4h-4v3h4V8zm0 4h-4v2h3a1 1 0 0 0 1-1v-1zm-5 2v-2H6v2h4zm-5 0v-2H1v1a1 1 0 0 0 1 1h3zm-4-4h4V8H1v4zm0-5h4V4H1v3zm5-3v3h4V4H6zm4 4H6v3h4V8z"/></svg><span class="tab-label"> 뉴스 브리핑</span></a>
+    <a class="hnav-tab" href="../ai-issue/" data-section="ai-issue"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" style="flex-shrink:0"><path d="M5 0a.5.5 0 0 1 .5.5V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2A2.5 2.5 0 0 1 14 4.5h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14A2.5 2.5 0 0 1 11.5 12V14H11v1.5a.5.5 0 0 1-1 0V14H9v1.5a.5.5 0 0 1-1 0V14H7v1.5a.5.5 0 0 1-1 0V14H5.5A2.5 2.5 0 0 1 3 11.5H1.5a.5.5 0 0 1 0-1H3v-1H1.5a.5.5 0 0 1 0-1H3v-1H1.5a.5.5 0 0 1 0-1H3A2.5 2.5 0 0 1 5.5 4V2H5V.5A.5.5 0 0 1 5 0zm-.5 4.5v7A1.5 1.5 0 0 0 6 13h4a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 10 3H6A1.5 1.5 0 0 0 4.5 4.5zM6 5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1 0-1zm0 2h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1 0-1zm0 2h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1 0-1z"/></svg><span class="tab-label"> AI이슈</span></a>
+    <a class="hnav-tab active" href="../stock/" data-section="stock"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" style="flex-shrink:0"><path fill-rule="evenodd" d="M0 0h1v15h15v1H0V0zm10 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V4.9l-3.613 4.417a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61L13.445 4H10.5a.5.5 0 0 1-.5-.5z"/></svg><span class="tab-label"> 주식 시황</span></a>
+    <a class="hnav-tab" href="../archive.html" data-section="archive"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" style="flex-shrink:0"><path d="M0 2a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1v7.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 1 12.5V5a1 1 0 0 1-1-1V2zm2 3v7.5A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5V5H2zm13-3H1v2h14V2zM5 7.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5z"/></svg><span class="tab-label"> 아카이브</span></a>
+  </nav>
+
+  <div class="header-actions">
+    <a href="../about.html" class="btn-icon" title="사이트 소개">
+      <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>
+    </a>
+    <a href="https://ms-dailynews.vercel.app/subscribe" class="btn-icon" title="뉴스레터 구독">
+      <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.758 2.855L15 11.114v-5.73zm-.034 6.878L9.271 8.82 8 9.583 6.728 8.82l-5.694 3.44A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.739zM1 11.114l4.758-2.876L1 5.383v5.73z"/></svg>
+    </a>
+    <a href="https://github.com/chamgil71/dailynews" target="_blank" class="btn-icon" title="GitHub">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+    
+    <a href="../index.html#theme-stock" class="btn-icon" id="themeBtn" title="테마 설정">
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 1.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zM8 4a4 4 0 1 0 0 8A4 4 0 0 0 8 4zm0 1.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg>
+    </a>
+  </div>
+</header>
+
+  <div class="container">
+    <div class="card">
+      <h1>주식 시황 브리핑</h1>
+      <div class="tag-row">
+        <span class="tag">2026-12-19 (주간)</span>
+        <span class="temp-indicator temp-neutral">🟡 중립</span>
+      </div>
+      <h1 id="주간-주식-시황-종합-2026-12-19-주">📅 주간 주식 시황 종합 — 2026-12-19 (주)</h1>
+
+<blockquote>
+  <p>기간: 2026-12-14(월) ~ 2026-12-18(금) | 생성: 2026-12-19 15:20 KST</p>
+</blockquote>
+
+<hr />
+
+<h2 id="주간-한줄-총평">■ 주간 한줄 총평</h2>
+
+<p>외국인이 11거래일 연속 순매도하며 12/15 코스피를 장중 4,899까지 끌어내렸지만 개인·기관 매수로 '5천피'를 끝내 지켜냈고, 마이크론 실적과 엔비디아(+11.75%) 급등으로 미국 기술주가 반등하자 코스피는 주간 +1.70%(5,150.48)·코스닥 +5.52%(746.92)로 2주 만에 반등했으나, 매수세가 반도체보다 전력인프라(HD현대일렉트릭 +7.44%)·원전(두산에너빌리티 +5.55%)으로 쏠리고 방산(한화에어로스페이스 -10.43%)·바이오·로봇에서는 연말 차익 실현이 쏟아진 '불안한 반등' 주간이었다.</p>
+
+<hr />
+
+<h2 id="1-주간-지수-성과">1. 주간 지수 성과</h2>
+
+<table>
+<thead>
+<tr>
+  <th>지수</th>
+  <th>주간 시가</th>
+  <th>주간 종가</th>
+  <th>주간 변동</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>코스피</td>
+  <td>5,064.32</td>
+  <td>5,150.48</td>
+  <td>+1.70% ▲</td>
+</tr>
+<tr>
+  <td>코스닥</td>
+  <td>707.88</td>
+  <td>746.92</td>
+  <td>+5.52% ▲</td>
+</tr>
+<tr>
+  <td>S&amp;P 500</td>
+  <td>7,046.57</td>
+  <td>7,196.60</td>
+  <td>+2.13% ▲</td>
+</tr>
+<tr>
+  <td>나스닥</td>
+  <td>23,334.34</td>
+  <td>24,420.18</td>
+  <td>+4.65% ▲</td>
+</tr>
+<tr>
+  <td>원/달러</td>
+  <td>-</td>
+  <td>1,345.68원</td>
+  <td>주간 +22.3원 (1,323.35→1,345.68, 원화 약세)</td>
+</tr>
+<tr>
+  <td>WTI 유가</td>
+  <td>-</td>
+  <td>80.18달러</td>
+  <td>주간 +3.8% (77.24→80.18)</td>
+</tr>
+</tbody>
+</table>
+
+<blockquote>
+  <p>※ 직전 주들과 동일하게 <strong>직전 주 금요일(12-11) 종가를 기준</strong>으로 계산했습니다. 미국 지수는 일일 리포트 수록 기준(전일 현지 종가)에 따라 12-10 종가 대비 12-17(현지) 종가입니다. 다우존스는 49,148.59→48,973.79(-0.36%)로 기술주 중심 반등에서 소외됐습니다. 미 10년물 금리는 4.93%에서 4.97%로 주간 +4bp 올라 다시 5%선에 근접했습니다.
+  ※ <strong>12-15(화) 일일 리포트가 생성되지 않아</strong> 해당일 수치는 언론 보도로 보완했습니다(코스피 5,010.04 -2.36%, 장중 4,899.99까지 하락·외국인 약 2조8천억원 순매도, 삼성전자 17만1,300원 -2.39%, SK하이닉스 -3.44%). 주간 누적 수치는 12-11·12-18 종가 비교라 영향이 없습니다.</p>
+</blockquote>
+
+<hr />
+
+<h2 id="2-섹터-주간-성과">2. 섹터 주간 성과</h2>
+
+<h3 id="상위-섹터">상위 섹터</h3>
+
+<table>
+<thead>
+<tr>
+  <th>섹터</th>
+  <th>대표종목</th>
+  <th>주간 누적</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>전력인프라</td>
+  <td>HD현대일렉트릭</td>
+  <td>+7.44%</td>
+</tr>
+<tr>
+  <td>원전/SMR</td>
+  <td>두산에너빌리티</td>
+  <td>+5.55%</td>
+</tr>
+<tr>
+  <td>AI/빅테크</td>
+  <td>알파벳</td>
+  <td>+2.92%</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="하위-섹터">하위 섹터</h3>
+
+<table>
+<thead>
+<tr>
+  <th>섹터</th>
+  <th>대표종목</th>
+  <th>주간 누적</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>방산</td>
+  <td>한화에어로스페이스</td>
+  <td>-10.43%</td>
+</tr>
+<tr>
+  <td>금융</td>
+  <td>우리은행</td>
+  <td>-5.85%</td>
+</tr>
+<tr>
+  <td>우주</td>
+  <td>한국항공우주</td>
+  <td>-5.02%</td>
+</tr>
+</tbody>
+</table>
+
+<blockquote>
+  <p>참고: 12-11 종가 대비 12-18 종가 기준. 반도체는 삼성전자 +1.25%(17만5,900→17만8,100원)·SK하이닉스 +5.15%(116만5천→122만5천원)로 반등했지만 12/15 급락을 감안하면 회복 폭은 제한적이었습니다. 바이오(삼성바이오로직스) -4.84%는 12/14 152만원 신고가 이후 4거래일 하락, 로봇(레인보우로보틱스) -4.36%는 12/15 급등(약 +8%) 뒤 12/16 -8.05%·12/18 -4.53%로 되돌렸습니다. 해외(12-10→12-17 현지 종가)는 엔비디아 +9.72%, 스페이스X +9.47%, 테슬라 +8.09%, 인튜이티브서지컬 +3.69%, 알파벳 +2.92%로 반등한 반면, 록히드마틴 -5.77%, 일라이릴리 -3.28%, 넥스트에라 -1.33%, JP모건 -0.75%는 약세였습니다. 전주 상위였던 바이오·로봇이 이번 주 하위권으로, 전주 하위였던 반도체·AI 인프라가 상위권으로 자리를 바꿨습니다.</p>
+</blockquote>
+
+<hr />
+
+<h2 id="3-이번-주-핫-테마-top-3">3. 이번 주 핫 테마 TOP 3</h2>
+
+<h3 id="1-외국인-11거래일-연속-매도와-5천피-공방">① 외국인 11거래일 연속 매도와 '5천피' 공방</h3>
+
+<p>외국인은 12/15 하루에만 약 2조8천억원을 순매도하며 코스피를 장중 4,899.99까지 밀어냈고(12거래일 만의 5,000선 하회), 12/16 약 3,132억원, 12/17 약 4,829억원, 12/18 약 2,949억원으로 매도를 11거래일째 이어갔다. 보도에 따르면 MSCI 한국 ETF(EWY) 분배락(12/15)도 매도 요인으로 거론됐다. 그럼에도 12/15 개인(약 1조6,900억원)·기관, 12/16 개인, 12/17 기관(약 8,375억원)이 차례로 받아내며 종가 기준 5,000선은 한 번도 무너지지 않았다.</p>
+
+<h3 id="2-마이크론-실적엔비디아-급등에도-국내-반도체-디커플링">② 마이크론 실적·엔비디아 급등에도 국내 반도체 디커플링</h3>
+
+<p>12/15 미국 PPI 상회와 AI 투자 의구심으로 엔비디아가 123달러대까지 밀렸지만, 마이크론 실적이 예상을 웃돌면서 12/17(현지) 엔비디아가 11.75% 급등하고 나스닥이 4.14% 올라 주간 +4.65%를 기록했다. 국내에서는 12/17 삼성전자의 미국 텍사스 공장 추가 투자 소식과 함께 SK하이닉스(+4.08%)·삼성전자(+2.87%)가 올랐으나, 12/18에는 마이크론의 다음 분기 가이던스가 기대에 못 미쳤다는 평가와 외국인 매도로 각각 +0.08%·-0.50%에 그쳐 미국발 훈풍이 온전히 전달되지 못했다.</p>
+
+<h3 id="3-ai-인프라전력원전로의-순환매와-연말-차익-실현">③ AI 인프라(전력·원전)로의 순환매와 연말 차익 실현</h3>
+
+<p>HD현대일렉트릭이 12/16(+4.34%)·12/17(+4.16%) 이틀 연속 급등하며 주간 +7.44%, 두산에너빌리티가 12/18 평소 3배가량의 거래량 속에 +3.28%로 주간 +5.55%를 기록해, 반도체 대신 AI 데이터센터 전력 수요 테마로 매수세가 이동했다. 반대로 올해 주도주였던 한화에어로스페이스는 4거래일 연속 하락하며 주간 -10.43%, 레인보우로보틱스·삼성바이오로직스도 고점 대비 밀려 연말 수익률 확정 매물이 성장주 전반에 출회됐다.</p>
+
+<hr />
+
+<h2 id="4-차주-주요-일정">4. 차주 주요 일정</h2>
+
+<table>
+<thead>
+<tr>
+  <th>날짜</th>
+  <th>이벤트</th>
+  <th>예상 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>12-23(수) 현지</td>
+  <td>미국 3분기 GDP 확정치 (BEA 일정) · PCE 물가 (캘린더 보도 기준)</td>
+  <td>연준이 2027년 추가 인상을 시사한 상황이라 PCE가 예상을 웃돌면 긴축 우려와 미 10년물 5% 돌파 가능성 재부각</td>
+</tr>
+<tr>
+  <td>12-24(목)</td>
+  <td>미국 크리스마스 이브 조기 폐장(관례)</td>
+  <td>연휴 앞 거래 한산 — 수급 공백 속 작은 재료에도 변동성 확대 가능</td>
+</tr>
+<tr>
+  <td>12-25(금)</td>
+  <td>성탄절 한국·미국 증시 휴장</td>
+  <td>국내는 4거래일 주간, 연말 배당·대주주 양도세 관련 수급 이벤트 대비</td>
+</tr>
+</tbody>
+</table>
+
+<blockquote>
+  <p>※ 국내 뉴스 검색 도구(NaverSearch) 미연결로 웹 검색으로 대체했습니다. 12/23 GDP 확정치는 BEA 발표 일정표 기준이며, PCE 발표일·시장 예상치와 2026년 차주 코스피 예상 밴드는 확인하지 못했습니다. 미국 12월분 CPI는 2027-01-13 예정입니다.</p>
+</blockquote>
+
+<hr />
+
+<h2 id="5-차주-전략-포인트">5. 차주 전략 포인트</h2>
+
+<ol>
+<li>코스피가 종가 기준 5,000선을 지켰지만 외국인 매도가 11거래일째 이어지고 있어, 외국인 순매수 전환 여부를 반등 지속의 첫 신호로 삼는다. 5,100~5,200선 박스권 상단 돌파 전까지는 추격 매수보다 분할 접근이 바람직하다.</li>
+<li>반도체는 미국 대비 디커플링이 해소되는지가 관건이다. 엔비디아·마이크론 반등이 이어지는데도 외국인 매도로 삼성전자·SK하이닉스가 횡보한다면 오히려 밸류에이션 매력이 커지는 구간으로, 외국인 수급 전환 확인 시 비중 확대를 검토한다.</li>
+<li>전력인프라·원전은 이번 주 상대 강세가 뚜렷했지만 HD현대일렉트릭이 하루 4%대 급등락을 반복해 온 만큼 눌림목 매수가 유효하고, 방산·로봇·바이오는 연말 차익 실현이 마무리되는 시점(연초)까지 관망한다.</li>
+</ol>
+
+<hr />
+
+<h2 id="6-리스크-요인">6. 리스크 요인</h2>
+
+<ul>
+<li>미 금리·환율 동반 상승: 미 10년물이 4.97%로 5%선에 근접하고 원/달러가 1,345~1,354원으로 주간 20원 이상 올라, PCE가 예상을 웃돌면 외국인 매도가 연말까지 길어질 수 있다.</li>
+<li>연말 차익 실현 확산: 올해 주도주였던 방산·로봇·바이오에서 시작된 이익 확정 매물이 연휴로 얇아진 거래 속에 반도체·전력인프라로 번지면 변동성이 커질 수 있다.</li>
+</ul>
+
+<hr />
+
+<h2 id="주간-온도계-중립">주간 온도계: 🟡 중립</h2>
+
+<blockquote>
+  <p>코스피·코스닥이 각각 +1.70%·+5.52% 반등하고 미국 기술주도 강하게 올랐지만, 12/15 -2.36% 급락으로 5,000선을 장중 하회했고 외국인 매도가 11거래일째 이어지며 원/달러가 1,340원대로 올라 반등의 질이 낮다. 지난주 약세 국면에서는 벗어났지만 추세적 강세로 보기엔 일러 중립으로 판단한다.</p>
+</blockquote>
+
+<hr />
+
+<h2 id="일별-온도-변화">일별 온도 변화</h2>
+
+<table>
+<thead>
+<tr>
+  <th>날짜</th>
+  <th>온도</th>
+  <th>한줄 특징</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>12-14(월)</td>
+  <td>🟡 중립</td>
+  <td>코스피 +1.32% 5,131.24·코스닥 +3.71%, 급락 후 기술적 반등, 삼성바이오로직스 152만원 신고가</td>
+</tr>
+<tr>
+  <td>12-15(화)</td>
+  <td>🟢 하락</td>
+  <td>코스피 -2.36% 5,010.04, 장중 4,899.99·외국인 약 2.8조원 순매도 (일일 리포트 미생성, 보도 기준)</td>
+</tr>
+<tr>
+  <td>12-16(수)</td>
+  <td>🟡 중립</td>
+  <td>코스피 +0.59% 5,039.69, 美 PPI 쇼크에 장중 4,862 후 '5천피' 사수, 원/달러 1,354원</td>
+</tr>
+<tr>
+  <td>12-17(목)</td>
+  <td>🟠 상승</td>
+  <td>코스피 +2.26% 5,153.66, 기관 8,375억 순매수·SK하이닉스 +4.08%, 5,100선 회복</td>
+</tr>
+<tr>
+  <td>12-18(금)</td>
+  <td>🟡 중립</td>
+  <td>코스피 -0.06% 5,150.48, 엔비디아 +11.75%에도 외국인 11일째 매도, 두산에너빌리티 +3.28%</td>
+</tr>
+</tbody>
+</table>
+
+<hr />
+
+<p><em>※ 본 브리핑은 AI가 생성한 참고 정보이며 투자 권유가 아닙니다.</em></p>
+
+    </div>
+  </div>
+
+  <footer>
+  GitHub Actions · RSS Feeds · 매일 자동 업데이트<br>
+  Generated by Gemini 2.0 Flash ·
+  <a href="https://github.com/chamgil71/dailynews" style="color:inherit">chamgil71/dailynews</a>
+  · 생성: 2026-12-19 15:20 KST
+</footer>
+  <script src="../nav.js" defer></script>
+</body>
+</html>
