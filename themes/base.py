@@ -113,6 +113,8 @@ def hub_sections_html(nav_prefix: str = "") -> str:
 
 
 def subscribe_card_html(subscribe_url: str) -> str:
+    if not subscribe_url:
+        return ""
     return f"""
   <div class="card subscribe-card">
     <h3>뉴스레터 구독</h3>
