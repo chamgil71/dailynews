@@ -97,3 +97,9 @@
   - `_load_recent_published_urls()` 신설: 오늘(KST) 이전 최근 7일의 `publish/news/YYYY-MM-DD.json` 링크를 읽어 이미 보낸 기사는 고르지 않음. 피드별 8건 상한은 거른 뒤에 적용되므로 그 자리를 새 기사가 채움.
   - `tests/test_collector_recent_urls.py` 2건 추가. 전체 `pytest` 523건 통과.
 - **다음 계획**: 기존 노션 중복 행 정리(사용자 승인됨), `AI요약`·`발행일시` 채우기는 별도 검토.
+
+## 2026-12-31 — GitHub PAT 갱신 반영 및 전 저장소 Secret 가이드 정리
+- **확인 결과**: `gh secret list` 및 `chamgil71/obsi`의 `publish.yml` 실물 조회로 `MY_GITHUB_TOKEN`(`REPO_SYNC_TOKEN`) 사용처를 확정(기존 "추정" 해소).
+- **갱신 확인**: `chamgil71/dailynews`의 `OBSI_PUSH_TOKEN`, `chamgil71/obsi`의 `MY_GITHUB_TOKEN` 모두 `2026-12-31` 갱신 반영됨.
+- **문서 정리**: 전체 5개 저장소 Secret 가이드 `C:\ai\docs\github_secrets_guide.md` 신설(비밀값 미포함), `CLAUDE.md`·`docs/env_spec.md` 토큰 매핑·갱신 상태 반영.
+- **남은 확인**: 갱신한 두 토큰의 새 만료일 기입, `dailynews` `AI Issue → Obsidian`·`obsi` `publish.yml` 실제 동작 및 토큰 `Last used` 확인, Meta 토큰 3종(`2026-06-12` 갱신) 만료 점검, `tips/api_key.txt` 평문 메모 및 `mywiki` 미사용 `MY_GITHUB_TOKEN` 정리 검토.

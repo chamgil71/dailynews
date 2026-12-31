@@ -759,7 +759,7 @@ stock_send.yml KST 화~일 08:00 (cron '0 23 * * 1-6' = UTC 월~토, 실제 도�
 | `NOTION_DATABASE_ID_STOCK` | Notion 주식 DB | ✅ |
 | `NOTION_DATABASE_ID_AI_ISSUE` | Notion AI이슈 DB | ✅ |
 | `NAVER_CLIENT_ID` / `NAVER_CLIENT_SECRET` | 주식 국내뉴스 수집 | ✅ |
-| `OBSI_PUSH_TOKEN` | obsi 노트 push (fine-grained, obsi Contents R/W) — `ai_issue_obsi.yml` | ✅ 만료 2026-12-29 — GitHub 토큰 페이지 Regenerate → Secret 덮어쓰기 |
+| `OBSI_PUSH_TOKEN` | obsi 노트 push (fine-grained, obsi Contents R/W) — `ai_issue_obsi.yml` | ✅ 2026-12-31 갱신 완료 (새 만료일 미기입) |
 | `INSTAGRAM_ACCESS_TOKEN` | Meta Graph API (60일 만료 주의) | ✅ |
 | `INSTAGRAM_BUSINESS_ACCOUNT_ID` | Instagram Business ID | ✅ |
 | `FACEBOOK_PAGE_ID` | Facebook Page ID (Ainews) | ✅ |
@@ -773,9 +773,9 @@ stock_send.yml KST 화~일 08:00 (cron '0 23 * * 1-6' = UTC 월~토, 실제 도�
 - `GH_CONTENTS_TOKEN`: 2026-05-01 구 구독취소 방식(Vercel `api/unsubscribe.py`가 dailynews `storage/unsubscribed.txt`에 Contents API로 기록) 전용 → 06-10 Supabase 전환으로 미사용. 값은 fine-grained PAT `content_write`(dailynews 전용, 사용자가 삭제). Vercel 환경변수에도 남아 있을 수 있음(MCP 조회 권한 없어 미확인 — 대시보드에서 확인 후 삭제)
 - `RECIPIENT_EMAIL`(단수, `RECIPIENT_EMAILS`로 대체) / `RESEND_API_KEY`(Gmail SMTP 전환, 재도입 시 `core/shared/mailer_resend.py` 주석 참고)
 
-**GitHub 토큰 대응표** (Settings → Developer settings)
-- fine-grained `OBSI_PUSH_TOKEN` → dailynews Secret `OBSI_PUSH_TOKEN` (obsi 전용, 만료 2026-12-29)
-- classic `REPO_SYNC_TOKEN` → **obsi** Secret `MY_GITHUB_TOKEN` 추정 (토큰 Note와 Secret 이름은 무관, 값으로 연결 — obsi 게시 직후 토큰 'Last used' 갱신으로 확인 가능)(obsi→mywiki 게시, 만료 2027-01-01 — Regenerate 후 obsi Secret 갱신). 넓은 classic 권한이면 만료 시 mywiki 전용 fine-grained로 교체 권장
+**GitHub 토큰 대응표** (Settings → Developer settings · 전체 저장소 정리: `C:\ai\docs\github_secrets_guide.md`)
+- fine-grained `OBSI_PUSH_TOKEN` → dailynews Secret `OBSI_PUSH_TOKEN` (obsi 전용, 2026-12-31 갱신 완료 — 새 만료일 확인 후 기입)
+- classic `REPO_SYNC_TOKEN` → **obsi** Secret `MY_GITHUB_TOKEN` (**2026-12-31 `obsi/.github/workflows/publish.yml` 실물 확인**, 2026-12-31 갱신 완료 — 새 만료일 확인 후 기입). 넓은 classic 권한이면 다음 만료 시 mywiki 전용 fine-grained로 교체 권장
 
 ---
 

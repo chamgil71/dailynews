@@ -202,7 +202,7 @@ Supabase
   ✅ SUPABASE_SERVICE_KEY
 
 옵시디언 연동
-  ✅ OBSI_PUSH_TOKEN          (obsi 노트 push, fine-grained·obsi 전용, 만료 2026-12-29)
+  ✅ OBSI_PUSH_TOKEN          (obsi 노트 push, fine-grained·obsi 전용, 2026-12-31 갱신 완료)
 
 네이버
   ✅ NAVER_CLIENT_ID
