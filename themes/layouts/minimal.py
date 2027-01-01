@@ -173,7 +173,7 @@ def render_report(ctx: dict) -> str:
     {stats_row}
     {ctx['md_html']}
   </div>
-  {subscribe_card_html(ctx.get('subscribe_url', '#'))}"""
+  {subscribe_card_html(ctx.get('subscribe_url', ''))}"""
 
     return layout_html(ctx['display_date'], body, "news",
                        ctx['site_title'], ctx['now'], tokens, _EXTRA_CSS)

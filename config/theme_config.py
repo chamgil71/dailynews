@@ -29,7 +29,8 @@ THEME_EMAIL_DEFAULT   = "classic"    # 메일링뉴스 개별 테마 (기본: SI
 
 SITE_THEME    = os.getenv("SITE_THEME", SITE_THEME_DEFAULT)
 SITE_TITLE    = os.getenv("SITE_TITLE", "AI News Brief")
-SUBSCRIBE_URL = os.getenv("SUBSCRIBE_URL") or (os.getenv("SITE_BASE_URL", "").rstrip("/") + "/subscribe")
+# 이메일 구독 기능 제거(2026-12-19, Vercel 함수 저장공간) — 비우면 사이트의 구독 버튼·카드가 숨겨진다
+SUBSCRIBE_URL = os.getenv("SUBSCRIBE_URL", "")
 
 def _make_logo_html(title: str) -> str:
     """'AI News Brief' → '📰 AI <span class="accent">News</span> Brief'"""

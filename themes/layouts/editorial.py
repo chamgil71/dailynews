@@ -689,8 +689,7 @@ def render_about(ctx: dict) -> str:
       GitHub: <a href="https://github.com/chamgil71/dailynews" target="_blank">chamgil71/dailynews</a></p>
 
       <h2>관련 링크</h2>
-      <p><a href="{ctx.get('nav_prefix','')}subscribe.html">뉴스레터 구독</a> ·
-      <a href="{ctx.get('nav_prefix','')}privacy.html">개인정보처리방침</a> ·
+      <p><a href="{ctx.get('nav_prefix','')}privacy.html">개인정보처리방침</a> ·
       <a href="{ctx.get('nav_prefix','')}archive.html">전체 아카이브</a></p>
     </div>
     """
